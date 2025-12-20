@@ -1,0 +1,28 @@
+<Project Sdk="Microsoft.NET.Sdk.Razor">
+
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <GenerateDocumentationFile>true</GenerateDocumentationFile>
+    
+    <!-- Package metadata -->
+    <PackageId>Anbth</PackageId>
+    <Version>0.1.0</Version>
+    <Authors>schivei</Authors>
+    <Description>ASP.NET Core Bootstrap 5 Tag Helpers for Razor Pages and MVC</Description>
+    <PackageTags>aspnetcore;bootstrap;bootstrap5;taghelpers;razor</PackageTags>
+    <RepositoryUrl>https://github.com/schivei/anbth</RepositoryUrl>
+    <PackageReadmeFile>README.md</PackageReadmeFile>
+    <PackageLicenseExpression>MIT</PackageLicenseExpression>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <FrameworkReference Include="Microsoft.AspNetCore.App" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <None Include="..\..\README.md" Pack="true" PackagePath="\" />
+  </ItemGroup>
+
+</Project>
