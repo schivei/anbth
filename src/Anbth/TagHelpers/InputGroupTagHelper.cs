@@ -14,7 +14,12 @@ public class InputGroupTagHelper : TagHelper
     [HtmlAttributeName("bs-size")]
     public Enums.BootstrapSize Size { get; set; } = Enums.BootstrapSize.Default;
 
-    public override void Process(TagHelperContext context, TagHelperOutput output)
+    /// <summary>
+    /// Processes the tag helper.
+    /// </summary>
+    /// <param name="context">Contains information associated with the current HTML tag.</param>
+    /// <param name="output">A stateful HTML element used to generate an HTML tag.</param>
+public override void Process(TagHelperContext context, TagHelperOutput output)
     {
         output.Attributes.RemoveAll("bs-input-group");
 

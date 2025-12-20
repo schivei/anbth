@@ -728,17 +728,34 @@ Anbth provides tag helpers for all Bootstrap 5.3.8 components with **dual syntax
 
 ## CI/CD Pipelines
 
-Anbth includes automated GitHub Actions workflows:
+Anbth includes automated GitHub Actions workflows with comprehensive testing and coverage:
 
 - **Build and Test** - Runs on every push and PR to validate code
+  - Executes all unit tests (91 tests covering major components)
+  - Collects code coverage metrics using Coverlet
+  - Generates coverage reports with ReportGenerator
+  - Publishes coverage summary as PR comment
+  - Uploads detailed HTML coverage reports as artifacts
 - **Package** - Creates NuGet packages on PR with version detection
   - Version extracted from PR title `[vX.Y.Z]` or auto-incremented
-  - Adds `-preview` suffix for non-main branches
+  - Label-based suffix: `-alpha` or `-preview` based on PR labels
+  - Runs tests with coverage collection
+  - Only packages if:
+    - Main branch (always)
+    - Non-main branch with `alpha` or `preview` label
 - **Release** - Creates GitHub release and publishes package on merge
   - Creates git tags
   - Generates release notes
   - Publishes to GitHub Packages
-  - Marks as pre-release for preview versions
+  - Marks as pre-release for preview/alpha versions
+
+### Code Coverage
+
+The project maintains comprehensive test coverage:
+- **91+ Unit Tests** covering all major tag helpers
+- **Coverage Reports** automatically generated on each PR
+- **Detailed Metrics** for line, branch, and complexity coverage
+- **Historical Tracking** of coverage trends
 
 ## License
 

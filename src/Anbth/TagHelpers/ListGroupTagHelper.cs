@@ -49,7 +49,12 @@ public class ListGroupTagHelper : TagHelper
     [HtmlAttributeName("bs-disabled")]
     public bool Disabled { get; set; }
 
-    public override void Process(TagHelperContext context, TagHelperOutput output)
+    /// <summary>
+    /// Processes the tag helper.
+    /// </summary>
+    /// <param name="context">Contains information associated with the current HTML tag.</param>
+    /// <param name="output">A stateful HTML element used to generate an HTML tag.</param>
+public override void Process(TagHelperContext context, TagHelperOutput output)
     {
         var isItem = output.Attributes.ContainsName("bs-list-group-item");
         output.Attributes.RemoveAll("bs-list-group");

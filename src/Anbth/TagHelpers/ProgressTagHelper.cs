@@ -45,7 +45,12 @@ public class ProgressTagHelper : TagHelper
     [HtmlAttributeName("bs-animated")]
     public bool Animated { get; set; }
 
-    public override void Process(TagHelperContext context, TagHelperOutput output)
+    /// <summary>
+    /// Processes the tag helper.
+    /// </summary>
+    /// <param name="context">Contains information associated with the current HTML tag.</param>
+    /// <param name="output">A stateful HTML element used to generate an HTML tag.</param>
+public override void Process(TagHelperContext context, TagHelperOutput output)
     {
         var isProgressBar = output.Attributes.ContainsName("bs-progress-bar");
         output.Attributes.RemoveAll("bs-progress");

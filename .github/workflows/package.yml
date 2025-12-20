@@ -26,13 +26,26 @@ jobs:
     - name: Build
       run: dotnet build src/Anbth/Anbth.csproj --configuration Release --no-restore
       
-    - name: Run tests
+    - name: Run tests with coverage
       run: |
         if [ -d "tests" ]; then
-          dotnet test --configuration Release --no-build --verbosity normal
+          dotnet test tests/Anbth.Tests/Anbth.Tests.csproj \
+            --configuration Release \
+            --no-build \
+            --verbosity normal \
+            --collect:"XPlat Code Coverage" \
+            --results-directory ./coverage
         else
           echo "No tests found yet"
         fi
+    
+    - name: Upload coverage to workflow
+      if: always() && hashFiles('coverage/**/*.xml') != ''
+      uses: actions/upload-artifact@v4
+      with:
+        name: test-coverage-package
+        path: coverage/**/coverage.cobertura.xml
+        retention-days: 30
 
   package:
     needs: build-and-test

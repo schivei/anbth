@@ -16,77 +16,137 @@ namespace Anbth.TagHelpers;
 [HtmlTargetElement("*", Attributes = "bs-shadow")]
 public class UtilityTagHelper : TagHelper
 {
-    // Spacing utilities
+    /// <summary>
+    /// Gets or sets the margin on all sides (0-5, auto).
+    /// </summary>
     [HtmlAttributeName("bs-m")]
     public string? Margin { get; set; }
 
+    /// <summary>
+    /// Gets or sets the top margin (0-5, auto).
+    /// </summary>
     [HtmlAttributeName("bs-mt")]
     public string? MarginTop { get; set; }
 
+    /// <summary>
+    /// Gets or sets the bottom margin (0-5, auto).
+    /// </summary>
     [HtmlAttributeName("bs-mb")]
     public string? MarginBottom { get; set; }
 
+    /// <summary>
+    /// Gets or sets the start (left in LTR) margin (0-5, auto).
+    /// </summary>
     [HtmlAttributeName("bs-ms")]
     public string? MarginStart { get; set; }
 
+    /// <summary>
+    /// Gets or sets the end (right in LTR) margin (0-5, auto).
+    /// </summary>
     [HtmlAttributeName("bs-me")]
     public string? MarginEnd { get; set; }
 
+    /// <summary>
+    /// Gets or sets the horizontal (left and right) margins (0-5, auto).
+    /// </summary>
     [HtmlAttributeName("bs-mx")]
     public string? MarginX { get; set; }
 
+    /// <summary>
+    /// Gets or sets the vertical (top and bottom) margins (0-5, auto).
+    /// </summary>
     [HtmlAttributeName("bs-my")]
     public string? MarginY { get; set; }
 
+    /// <summary>
+    /// Gets or sets the padding on all sides (0-5).
+    /// </summary>
     [HtmlAttributeName("bs-p")]
     public string? Padding { get; set; }
 
+    /// <summary>
+    /// Gets or sets the top padding (0-5).
+    /// </summary>
     [HtmlAttributeName("bs-pt")]
     public string? PaddingTop { get; set; }
 
+    /// <summary>
+    /// Gets or sets the bottom padding (0-5).
+    /// </summary>
     [HtmlAttributeName("bs-pb")]
     public string? PaddingBottom { get; set; }
 
+    /// <summary>
+    /// Gets or sets the start (left in LTR) padding (0-5).
+    /// </summary>
     [HtmlAttributeName("bs-ps")]
     public string? PaddingStart { get; set; }
 
+    /// <summary>
+    /// Gets or sets the end (right in LTR) padding (0-5).
+    /// </summary>
     [HtmlAttributeName("bs-pe")]
     public string? PaddingEnd { get; set; }
 
+    /// <summary>
+    /// Gets or sets the horizontal (left and right) padding (0-5).
+    /// </summary>
     [HtmlAttributeName("bs-px")]
     public string? PaddingX { get; set; }
 
+    /// <summary>
+    /// Gets or sets the vertical (top and bottom) padding (0-5).
+    /// </summary>
     [HtmlAttributeName("bs-py")]
     public string? PaddingY { get; set; }
 
-    // Display utilities
+    /// <summary>
+    /// Gets or sets the display utility class value.
+    /// </summary>
     [HtmlAttributeName("bs-display")]
     public string? Display { get; set; }
 
-    // Flex utilities
+    /// <summary>
+    /// Gets or sets the flexbox utility classes (space-separated values).
+    /// </summary>
     [HtmlAttributeName("bs-flex")]
     public string? Flex { get; set; }
 
-    // Text utilities
+    /// <summary>
+    /// Gets or sets the text utility classes (space-separated values).
+    /// </summary>
     [HtmlAttributeName("bs-text")]
     public string? Text { get; set; }
 
-    // Background utilities
+    /// <summary>
+    /// Gets or sets the background utility class value.
+    /// </summary>
     [HtmlAttributeName("bs-bg")]
     public string? Background { get; set; }
 
-    // Border utilities
+    /// <summary>
+    /// Gets or sets the border utility class value.
+    /// </summary>
     [HtmlAttributeName("bs-border")]
     public string? Border { get; set; }
 
-    // Rounded utilities
+    /// <summary>
+    /// Gets or sets the rounded corners utility class value.
+    /// </summary>
     [HtmlAttributeName("bs-rounded")]
     public string? Rounded { get; set; }
 
-    // Shadow utilities
+    /// <summary>
+    /// Gets or sets the shadow utility class value.
+    /// </summary>
     [HtmlAttributeName("bs-shadow")]
     public string? Shadow { get; set; }
 
+    /// <summary>
+    /// Processes the tag helper by applying Bootstrap utility classes.
+    /// </summary>
+    /// <param name="context">Contains information associated with the current HTML tag.</param>
+    /// <param name="output">A stateful HTML element used to generate an HTML tag.</param>
     public override void Process(TagHelperContext context, TagHelperOutput output)
     {
         var classes = new List<string>();

@@ -26,7 +26,12 @@ public class ButtonGroupTagHelper : TagHelper
     [HtmlAttributeName("bs-toolbar")]
     public bool Toolbar { get; set; }
 
-    public override void Process(TagHelperContext context, TagHelperOutput output)
+    /// <summary>
+    /// Processes the tag helper.
+    /// </summary>
+    /// <param name="context">Contains information associated with the current HTML tag.</param>
+    /// <param name="output">A stateful HTML element used to generate an HTML tag.</param>
+public override void Process(TagHelperContext context, TagHelperOutput output)
     {
         output.Attributes.RemoveAll("bs-btn-group");
 
