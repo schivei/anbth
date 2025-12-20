@@ -1,0 +1,30 @@
+<Project Sdk="Microsoft.NET.Sdk.Razor">
+
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <GenerateDocumentationFile>true</GenerateDocumentationFile>
+    
+    <!-- Package Metadata -->
+    <PackageId>Anbth</PackageId>
+    <Version>0.1.0</Version>
+    <Authors>schivei</Authors>
+    <Description>ASP.NET Bootstrap 5.3.8 Tag Helpers - Enriches native HTML tags with Bootstrap 5.3.8 components and utilities via bs attributes</Description>
+    <PackageTags>aspnetcore;taghelpers;bootstrap;bootstrap5;razor</PackageTags>
+    <RepositoryUrl>https://github.com/schivei/anbth</RepositoryUrl>
+    <PackageReadmeFile>README.md</PackageReadmeFile>
+    <PackageLicenseFile>LICENSE</PackageLicenseFile>
+    <PackageProjectUrl>https://github.com/schivei/anbth</PackageProjectUrl>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <FrameworkReference Include="Microsoft.AspNetCore.App" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <None Include="..\..\README.md" Pack="true" PackagePath="\" />
+    <None Include="..\..\LICENSE" Pack="true" PackagePath="\" />
+  </ItemGroup>
+
+</Project>
