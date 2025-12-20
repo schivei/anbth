@@ -72,7 +72,10 @@ public class ModalCustomTagHelperTests : TagHelperTestBase
     [Theory]
     [InlineData(BootstrapSize.Small, "modal-sm")]
     [InlineData(BootstrapSize.Large, "modal-lg")]
-    public void Process_WithSize_ShouldAddCorrectSizeClassToDialog(BootstrapSize size, string expectedClass)
+    public void Process_WithSize_ShouldAddCorrectSizeClassToDialog(
+        BootstrapSize size,
+        string expectedClass
+    )
     {
         // Arrange
         var tagHelper = new ModalCustomTagHelper { Size = size };

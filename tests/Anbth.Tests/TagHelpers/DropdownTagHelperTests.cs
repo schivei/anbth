@@ -14,7 +14,10 @@ public class DropdownTagHelperTests : TagHelperTestBase
     [InlineData(DropdownDirection.Up, "dropup")]
     [InlineData(DropdownDirection.End, "dropend")]
     [InlineData(DropdownDirection.Start, "dropstart")]
-    public void Process_OnContainer_WithDirection_ShouldAddCorrectClass(DropdownDirection direction, string expectedClass)
+    public void Process_OnContainer_WithDirection_ShouldAddCorrectClass(
+        DropdownDirection direction,
+        string expectedClass
+    )
     {
         // Arrange
         var tagHelper = new DropdownTagHelper { Direction = direction };

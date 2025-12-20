@@ -18,5 +18,5 @@ public enum BootstrapTheme
     /// <summary>
     /// Dark theme.
     /// </summary>
-    Dark
+    Dark,
 }

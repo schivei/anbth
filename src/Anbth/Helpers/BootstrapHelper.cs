@@ -38,7 +38,7 @@ public static class BootstrapHelper
             Enums.BootstrapVariant.Muted => $"{prefix}-muted",
             Enums.BootstrapVariant.White => $"{prefix}-white",
             Enums.BootstrapVariant.Black50 => $"{prefix}-black-50",
-            _ => null
+            _ => null,
         };
     }
 
@@ -55,7 +55,7 @@ public static class BootstrapHelper
             Enums.BootstrapSize.Small => "sm",
             Enums.BootstrapSize.Large => "lg",
             Enums.BootstrapSize.ExtraSmall => "xs",
-            _ => null
+            _ => null,
         };
     }
 
@@ -81,7 +81,7 @@ public static class BootstrapHelper
             Enums.Placement.LeftEnd => "left-end",
             Enums.Placement.RightStart => "right-start",
             Enums.Placement.RightEnd => "right-end",
-            _ => "auto"
+            _ => "auto",
         };
     }
 
@@ -97,7 +97,7 @@ public static class BootstrapHelper
             Enums.BootstrapTheme.Auto => "auto",
             Enums.BootstrapTheme.Light => "light",
             Enums.BootstrapTheme.Dark => "dark",
-            _ => "auto"
+            _ => "auto",
         };
     }
 }

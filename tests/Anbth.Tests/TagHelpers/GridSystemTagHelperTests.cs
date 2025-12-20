@@ -9,7 +9,7 @@ namespace Anbth.Tests.TagHelpers;
 public class GridSystemTagHelperTests : TagHelperTestBase
 {
     #region Container Tests
-    
+
     [Fact]
     public void Container_ShouldAddContainerClass()
     {
@@ -49,7 +49,10 @@ public class GridSystemTagHelperTests : TagHelperTestBase
     [InlineData("lg", "container-lg")]
     [InlineData("xl", "container-xl")]
     [InlineData("xxl", "container-xxl")]
-    public void Container_WithFluidAndBreakpoint_ShouldAddCorrectClass(string breakpoint, string expectedClass)
+    public void Container_WithFluidAndBreakpoint_ShouldAddCorrectClass(
+        string breakpoint,
+        string expectedClass
+    )
     {
         // Arrange
         var tagHelper = new ContainerTagHelper { Fluid = true, Breakpoint = breakpoint };
@@ -153,7 +156,7 @@ public class GridSystemTagHelperTests : TagHelperTestBase
             ColSize = "12",
             ColSm = "6",
             ColMd = "4",
-            ColLg = "3"
+            ColLg = "3",
         };
         var context = CreateTagHelperContext("div");
         var output = CreateTagHelperOutput("div");
@@ -172,7 +175,11 @@ public class GridSystemTagHelperTests : TagHelperTestBase
     [Theory]
     [InlineData("ColXl", "8", "col-xl-8")]
     [InlineData("ColXxl", "6", "col-xxl-6")]
-    public void Col_WithExtraLargeSizes_ShouldAddCorrectClass(string property, string value, string expectedClass)
+    public void Col_WithExtraLargeSizes_ShouldAddCorrectClass(
+        string property,
+        string value,
+        string expectedClass
+    )
     {
         // Arrange
         var tagHelper = new ColTagHelper();

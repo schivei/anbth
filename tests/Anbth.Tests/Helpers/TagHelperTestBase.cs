@@ -8,16 +8,23 @@ namespace Anbth.Tests.Helpers;
 /// </summary>
 public abstract class TagHelperTestBase
 {
-    protected TagHelperContext CreateTagHelperContext(string tagName = "div", TagHelperAttributeList? attributes = null)
+    protected TagHelperContext CreateTagHelperContext(
+        string tagName = "div",
+        TagHelperAttributeList? attributes = null
+    )
     {
         return new TagHelperContext(
             tagName: tagName,
             allAttributes: attributes ?? new TagHelperAttributeList(),
             items: new Dictionary<object, object>(),
-            uniqueId: Guid.NewGuid().ToString("N"));
+            uniqueId: Guid.NewGuid().ToString("N")
+        );
     }
 
-    protected TagHelperOutput CreateTagHelperOutput(string tagName, TagHelperAttributeList? attributes = null)
+    protected TagHelperOutput CreateTagHelperOutput(
+        string tagName,
+        TagHelperAttributeList? attributes = null
+    )
     {
         var output = new TagHelperOutput(
             tagName: tagName,
@@ -26,8 +33,9 @@ public abstract class TagHelperTestBase
             {
                 var tagHelperContent = new DefaultTagHelperContent();
                 return Task.FromResult<TagHelperContent>(tagHelperContent);
-            });
-        
+            }
+        );
+
         return output;
     }
 

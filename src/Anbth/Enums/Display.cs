@@ -63,5 +63,5 @@ public enum Display
     /// <summary>
     /// Hide element.
     /// </summary>
-    Hidden
+    Hidden,
 }

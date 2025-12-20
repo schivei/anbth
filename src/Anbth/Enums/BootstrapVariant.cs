@@ -73,5 +73,5 @@ public enum BootstrapVariant
     /// <summary>
     /// Black color variant (50% opacity).
     /// </summary>
-    Black50
+    Black50,
 }

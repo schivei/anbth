@@ -31,16 +31,19 @@ public class TooltipTagHelper : TagHelper
     /// </summary>
     /// <param name="context">Contains information associated with the current HTML tag.</param>
     /// <param name="output">A stateful HTML element used to generate an HTML tag.</param>
-public override void Process(TagHelperContext context, TagHelperOutput output)
+    public override void Process(TagHelperContext context, TagHelperOutput output)
     {
         output.Attributes.RemoveAll("bs-tooltip");
 
         if (!string.IsNullOrEmpty(TooltipContent))
         {
             output.Attributes.SetAttribute("data-bs-toggle", "tooltip");
-            output.Attributes.SetAttribute("data-bs-placement", Helpers.BootstrapHelper.PlacementToValue(Placement));
+            output.Attributes.SetAttribute(
+                "data-bs-placement",
+                Helpers.BootstrapHelper.PlacementToValue(Placement)
+            );
             output.Attributes.SetAttribute("data-bs-title", TooltipContent);
-            
+
             if (Trigger != "hover focus")
             {
                 output.Attributes.SetAttribute("data-bs-trigger", Trigger);

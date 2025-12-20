@@ -23,5 +23,5 @@ public enum TextAlignment
     /// <summary>
     /// Right alignment.
     /// </summary>
-    End
+    End,
 }

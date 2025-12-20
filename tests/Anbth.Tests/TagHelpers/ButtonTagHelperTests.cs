@@ -31,7 +31,11 @@ public class ButtonTagHelperTests : TagHelperTestBase
     [InlineData(BootstrapVariant.Success, false, "btn-success")]
     [InlineData(BootstrapVariant.Danger, true, "btn-outline-danger")]
     [InlineData(BootstrapVariant.Warning, true, "btn-outline-warning")]
-    public void Process_ShouldAddCorrectVariantClass(BootstrapVariant variant, bool outline, string expectedClass)
+    public void Process_ShouldAddCorrectVariantClass(
+        BootstrapVariant variant,
+        bool outline,
+        string expectedClass
+    )
     {
         // Arrange
         var tagHelper = new ButtonTagHelper { Variant = variant, Outline = outline };

@@ -262,7 +262,9 @@ public class UtilityTagHelper : TagHelper
         // Merge with existing classes
         if (classes.Any())
         {
-            var existingClass = output.Attributes.FirstOrDefault(a => a.Name == "class")?.Value?.ToString();
+            var existingClass = output
+                .Attributes.FirstOrDefault(a => a.Name == "class")
+                ?.Value?.ToString();
             if (!string.IsNullOrEmpty(existingClass))
             {
                 classes.Insert(0, existingClass);

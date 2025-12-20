@@ -699,6 +699,8 @@ To use Bootstrap's theme system, add the `data-bs-theme` attribute to your HTML 
 dotnet build src/Anbth/Anbth.csproj
 ```
 
+**Note**: The build process automatically runs [CSharpier](https://csharpier.com/) to format all C# files before compilation. This ensures consistent code formatting across the project.
+
 ### Create NuGet Package
 
 ```bash
@@ -706,6 +708,18 @@ dotnet pack src/Anbth/Anbth.csproj -c Release
 ```
 
 The package will be created in `src/Anbth/bin/Release/`.
+
+### Code Formatting
+
+The project uses **CSharpier** for automatic code formatting. It runs automatically on every build via an MSBuild task.
+
+To manually format the code:
+```bash
+dotnet tool restore
+dotnet csharpier format .
+```
+
+Configuration is in `.csharpierrc.json` at the repository root.
 
 ## Requirements
 

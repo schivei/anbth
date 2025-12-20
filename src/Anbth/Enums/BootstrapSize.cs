@@ -23,5 +23,5 @@ public enum BootstrapSize
     /// <summary>
     /// Extra small (for specific components).
     /// </summary>
-    ExtraSmall
+    ExtraSmall,
 }

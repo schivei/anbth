@@ -43,7 +43,7 @@ public class OffcanvasTagHelper : TagHelper
     /// </summary>
     /// <param name="context">Contains information associated with the current HTML tag.</param>
     /// <param name="output">A stateful HTML element used to generate an HTML tag.</param>
-public override void Process(TagHelperContext context, TagHelperOutput output)
+    public override void Process(TagHelperContext context, TagHelperOutput output)
     {
         output.Attributes.RemoveAll("bs-offcanvas");
 
@@ -54,7 +54,9 @@ public override void Process(TagHelperContext context, TagHelperOutput output)
         classes.Add($"offcanvas-{Placement.ToLower()}");
 
         // Merge with existing classes
-        var existingClass = output.Attributes.FirstOrDefault(a => a.Name == "class")?.Value?.ToString();
+        var existingClass = output
+            .Attributes.FirstOrDefault(a => a.Name == "class")
+            ?.Value?.ToString();
         if (!string.IsNullOrEmpty(existingClass))
         {
             classes.Insert(0, existingClass);

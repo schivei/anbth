@@ -54,7 +54,7 @@ public class ListGroupTagHelper : TagHelper
     /// </summary>
     /// <param name="context">Contains information associated with the current HTML tag.</param>
     /// <param name="output">A stateful HTML element used to generate an HTML tag.</param>
-public override void Process(TagHelperContext context, TagHelperOutput output)
+    public override void Process(TagHelperContext context, TagHelperOutput output)
     {
         var isItem = output.Attributes.ContainsName("bs-list-group-item");
         output.Attributes.RemoveAll("bs-list-group");
@@ -70,7 +70,10 @@ public override void Process(TagHelperContext context, TagHelperOutput output)
             // Add variant
             if (Variant != Enums.BootstrapVariant.None)
             {
-                var variantClass = Helpers.BootstrapHelper.VariantToClass(Variant, "list-group-item");
+                var variantClass = Helpers.BootstrapHelper.VariantToClass(
+                    Variant,
+                    "list-group-item"
+                );
                 if (!string.IsNullOrEmpty(variantClass))
                 {
                     classes.Add(variantClass);
@@ -123,7 +126,9 @@ public override void Process(TagHelperContext context, TagHelperOutput output)
         }
 
         // Merge with existing classes
-        var existingClass = output.Attributes.FirstOrDefault(a => a.Name == "class")?.Value?.ToString();
+        var existingClass = output
+            .Attributes.FirstOrDefault(a => a.Name == "class")
+            ?.Value?.ToString();
         if (!string.IsNullOrEmpty(existingClass))
         {
             classes.Insert(0, existingClass);

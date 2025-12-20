@@ -23,5 +23,5 @@ public enum DropdownDirection
     /// <summary>
     /// Dropdown opens to the left (dropstart).
     /// </summary>
-    Start
+    Start,
 }

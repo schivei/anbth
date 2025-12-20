@@ -68,5 +68,5 @@ public enum Placement
     /// <summary>
     /// Right end placement.
     /// </summary>
-    RightEnd
+    RightEnd,
 }

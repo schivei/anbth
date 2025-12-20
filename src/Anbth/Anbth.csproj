@@ -1,11 +1,10 @@
 <Project Sdk="Microsoft.NET.Sdk.Razor">
-
   <PropertyGroup>
     <TargetFramework>net10.0</TargetFramework>
     <Nullable>enable</Nullable>
     <ImplicitUsings>enable</ImplicitUsings>
     <GenerateDocumentationFile>true</GenerateDocumentationFile>
-    
+
     <!-- Package Metadata -->
     <PackageId>Anbth</PackageId>
     <Version>0.1.0</Version>
@@ -27,4 +26,17 @@
     <None Include="..\..\LICENSE" Pack="true" PackagePath="\" />
   </ItemGroup>
 
+  <!-- CSharpier formatting task -->
+  <Target Name="FormatCode" BeforeTargets="BeforeBuild">
+    <Exec
+      Command="dotnet tool restore"
+      WorkingDirectory="$(MSBuildProjectDirectory)/../.."
+      ContinueOnError="true"
+    />
+    <Exec
+      Command="dotnet csharpier format ."
+      WorkingDirectory="$(MSBuildProjectDirectory)/../.."
+      ContinueOnError="true"
+    />
+  </Target>
 </Project>
