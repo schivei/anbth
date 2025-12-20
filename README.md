@@ -156,6 +156,101 @@ Add to your `_ViewImports.cshtml`:
 - `bs-active` - Active state
 - `bs-block` - Full width
 
+### Grid System (Hybrid Approach)
+
+Anbth provides **two ways** to work with Bootstrap's grid system:
+
+#### Option 1: Custom Tags (Recommended for divs)
+
+```cshtml
+<!-- Simple Grid -->
+<container>
+    <row>
+        <col md="6">Column 1</col>
+        <col md="6">Column 2</col>
+    </row>
+</container>
+
+<!-- Fluid Container -->
+<container fluid="true">
+    <row gutter="3">
+        <col size="12" md="8">Main Content</col>
+        <col size="12" md="4">Sidebar</col>
+    </row>
+</container>
+
+<!-- Responsive Breakpoint Container -->
+<container breakpoint="md">
+    <row gutter-x="2" gutter-y="3">
+        <col sm="6" md="4" lg="3">Card 1</col>
+        <col sm="6" md="4" lg="3">Card 2</col>
+        <col sm="6" md="4" lg="3">Card 3</col>
+        <col sm="6" md="4" lg="3">Card 4</col>
+    </row>
+</container>
+
+<!-- Column with Offset and Order -->
+<container>
+    <row>
+        <col md="4" offset="4">Centered Column</col>
+    </row>
+    <row>
+        <col order="2">First (but ordered 2nd)</col>
+        <col order="1">Second (but ordered 1st)</col>
+    </row>
+</container>
+```
+
+**Custom Tag Attributes:**
+- **`<container>`**:
+  - `fluid` - Full width container (boolean)
+  - `breakpoint` - Responsive breakpoint (sm, md, lg, xl, xxl)
+  - `id` - Container ID
+- **`<row>`**:
+  - `gutter` - Overall gutter size (0-5)
+  - `gutter-x` - Horizontal gutter (0-5)
+  - `gutter-y` - Vertical gutter (0-5)
+  - `id` - Row ID
+- **`<col>`**:
+  - `size` - Base column size (1-12 or "auto")
+  - `sm`, `md`, `lg`, `xl`, `xxl` - Responsive sizes
+  - `offset` - Column offset
+  - `order` - Column order
+  - `id` - Column ID
+
+#### Option 2: Attributes on Native Elements (For non-div elements)
+
+```cshtml
+<!-- Works on any element, not just divs -->
+<div bs-container>
+    <div bs-row bs-gutter="3">
+        <div bs-col="12" bs-col-md="6">Column 1</div>
+        <div bs-col="12" bs-col-md="6">Column 2</div>
+    </div>
+</div>
+
+<!-- Can be used on section, article, etc. -->
+<section bs-container bs-fluid="true">
+    <article bs-row>
+        <aside bs-col="12" bs-col-lg="3">Sidebar</aside>
+        <main bs-col="12" bs-col-lg="9">Main Content</main>
+    </article>
+</section>
+```
+
+**Attribute Syntax:**
+- `bs-container` - Activates container
+- `bs-fluid` - Fluid container (boolean)
+- `bs-breakpoint` - Responsive breakpoint
+- `bs-row` - Activates row
+- `bs-gutter` - Gutter size
+- `bs-col` - Activates column with size
+- `bs-col-sm`, `bs-col-md`, `bs-col-lg`, `bs-col-xl`, `bs-col-xxl` - Responsive column sizes
+
+**When to use each approach:**
+- Use **custom tags** (`<container>`, `<row>`, `<col>`) when working with divs for cleaner markup
+- Use **attributes** (`bs-container`, `bs-row`, `bs-col`) when working with semantic HTML elements (section, article, aside, main, etc.)
+
 ### Forms
 
 #### Form Controls
@@ -728,15 +823,17 @@ Configuration is in `.csharpierrc.json` at the repository root.
 
 ## Component Coverage
 
-Anbth provides tag helpers for all Bootstrap 5.3.8 components with **dual syntax support**:
+Anbth provides tag helpers for all Bootstrap 5.3.8 components with **hybrid/dual syntax support**:
 
-✅ **Components with Custom Tags**: Modal (`<modal>`), Offcanvas (`<offcanvas>`), Accordion (`<accordion>`), Carousel (`<carousel>`), Toast (`<toast>`)
+✅ **Components with Custom Tags**: Modal (`<modal>` with sub-tags), Offcanvas (`<offcanvas>` with sub-tags), Accordion (`<accordion>`), Carousel (`<carousel>`), Toast (`<toast>` with sub-tags)
+
+✅ **Grid System with Custom Tags**: Container (`<container>`), Row (`<row>`), Column (`<col>`) - **Hybrid approach**: use custom tags for divs, or `bs-*` attributes for semantic HTML elements
 
 ✅ **Components**: Alerts, Badges, Breadcrumbs, Buttons, Button Groups, Cards, Carousel, Close Button, Collapse, Dropdowns, List Groups, Modals, Navs & Tabs, Navbar, Offcanvas, Pagination, Placeholders, Popovers, Progress, Spinners, Toasts, Tooltips, Accordion
 
 ✅ **Forms**: Form Controls, Select, Checkboxes, Radios, Switches, Floating Labels, Input Groups, Validation, Range, File Input
 
-✅ **Layout**: Containers, Grid (Rows & Columns), Gutters
+✅ **Layout**: Containers (`<container>` or `bs-container`), Grid System with hybrid approach - Rows (`<row>` or `bs-row`), Columns (`<col>` or `bs-col`), Gutters
 
 ✅ **Utilities**: Spacing (Margin/Padding), Display, Flex, Text, Background, Border, Rounding, Shadows
 
