@@ -887,11 +887,24 @@ The project uses **CSharpier** for automatic code formatting.
 CSharpier runs automatically on every build via an MSBuild task defined in the project file.
 
 **Pre-Commit Hook:**
-A Git pre-commit hook automatically formats code before committing:
+A Git pre-commit hook automatically formats code before committing.
 
+**Setup for Linux/macOS/Git Bash:**
 ```bash
-# Enable the pre-commit hook
 git config core.hooksPath .githooks
+chmod +x .githooks/pre-commit
+```
+
+**Setup for Windows (Command Prompt):**
+```cmd
+git config core.hooksPath .githooks
+copy .githooks\pre-commit.bat .githooks\pre-commit
+```
+
+**Setup for Windows (PowerShell):**
+```powershell
+git config core.hooksPath .githooks
+Copy-Item .githooks/pre-commit.ps1 .githooks/pre-commit -Force
 ```
 
 The hook will:
@@ -899,6 +912,8 @@ The hook will:
 2. Run CSharpier if needed
 3. Re-stage formatted files
 4. Continue with the commit
+
+See `.githooks/README.md` for detailed setup instructions for your platform.
 
 **Manual Formatting:**
 ```bash

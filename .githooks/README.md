@@ -6,15 +6,53 @@ This directory contains Git hooks for the repository.
 
 The pre-commit hook automatically runs CSharpier to format C# files before committing.
 
-### Setup
+### Setup Instructions
 
-To enable the hooks, run the following command from the repository root:
+#### For Linux/macOS:
 
 ```bash
+# Configure Git to use this hooks directory
 git config core.hooksPath .githooks
+
+# Make the hook executable
+chmod +x .githooks/pre-commit
 ```
 
-This will configure Git to use the hooks in this directory instead of `.git/hooks`.
+#### For Windows (Command Prompt):
+
+```cmd
+REM Configure Git to use this hooks directory
+git config core.hooksPath .githooks
+
+REM Copy the Windows batch file as pre-commit
+copy .githooks\pre-commit.bat .githooks\pre-commit
+```
+
+#### For Windows (PowerShell):
+
+```powershell
+# Configure Git to use this hooks directory
+git config core.hooksPath .githooks
+
+# Copy the PowerShell script as pre-commit
+Copy-Item .githooks/pre-commit.ps1 .githooks/pre-commit -Force
+```
+
+#### For Windows with Git Bash:
+
+```bash
+# Configure Git to use this hooks directory
+git config core.hooksPath .githooks
+
+# The shell script should work in Git Bash
+chmod +x .githooks/pre-commit
+```
+
+### Available Hook Files
+
+- **pre-commit** - Shell script for Unix/Linux/macOS/Git Bash
+- **pre-commit.bat** - Batch file for Windows Command Prompt
+- **pre-commit.ps1** - PowerShell script for Windows PowerShell/PowerShell Core
 
 ### What the Pre-Commit Hook Does
 
@@ -34,6 +72,19 @@ dotnet tool restore
 dotnet csharpier .
 ```
 
+### Skipping the Hook
+
+If you need to bypass the hook for a specific commit:
+
+```bash
+git commit --no-verify -m "Your commit message"
+```
+
 ### CI/CD Integration
 
-The build process also includes CSharpier formatting as a build target, ensuring consistent formatting across all environments.
+The build process also includes CSharpier formatting as a build target, ensuring consistent formatting across all environments. The CI pipeline also validates formatting:
+
+```yaml
+- name: Format check (CSharpier)
+  run: dotnet csharpier --check .
+```
