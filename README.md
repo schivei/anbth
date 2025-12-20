@@ -1,6 +1,7 @@
 # Anbth - ASP.NET Bootstrap 5.3.8 Tag Helpers
 
 [![Build and Test](https://github.com/schivei/anbth/actions/workflows/build-test.yml/badge.svg)](https://github.com/schivei/anbth/actions/workflows/build-test.yml)
+[![CodeQL](https://github.com/schivei/anbth/actions/workflows/codeql.yml/badge.svg)](https://github.com/schivei/anbth/actions/workflows/codeql.yml)
 [![Package](https://github.com/schivei/anbth/actions/workflows/package.yml/badge.svg)](https://github.com/schivei/anbth/actions/workflows/package.yml)
 [![Release](https://github.com/schivei/anbth/actions/workflows/release.yml/badge.svg)](https://github.com/schivei/anbth/actions/workflows/release.yml)
 [![NuGet Version](https://img.shields.io/nuget/v/Anbth.svg)](https://www.nuget.org/packages/Anbth/)
@@ -959,14 +960,28 @@ Anbth provides tag helpers for all Bootstrap 5.3.8 components with **hybrid/dual
 
 ## CI/CD Pipelines
 
-Anbth includes automated GitHub Actions workflows with comprehensive testing and coverage:
+Anbth includes automated GitHub Actions workflows with comprehensive testing, security scanning, and dependency management:
 
 - **Build and Test** - Runs on every push and PR to validate code
-  - Executes all unit tests (91 tests covering major components)
+  - Executes all unit tests (223 tests covering major components)
   - Collects code coverage metrics using Coverlet
   - Generates coverage reports with ReportGenerator
   - Publishes coverage summary as PR comment
   - Uploads detailed HTML coverage reports as artifacts
+  
+- **CodeQL Security Analysis** - Automated security vulnerability scanning
+  - Runs on push to main/develop branches
+  - Runs on all pull requests to main
+  - Weekly scheduled scans (every Monday at 9:00 AM UTC)
+  - Uses security-extended and security-and-quality query suites
+  - Uploads results to GitHub Security tab
+  
+- **Dependabot** - Automated dependency updates
+  - Checks for NuGet package updates monthly
+  - Checks for GitHub Actions updates monthly
+  - Automatically creates pull requests for updates
+  - Configured with reviewers and labels
+  
 - **Package** - Creates NuGet packages on PR with version detection
   - Version extracted from PR title `[vX.Y.Z]` or auto-incremented
   - Label-based suffix: `-alpha` or `-preview` based on PR labels
@@ -974,6 +989,7 @@ Anbth includes automated GitHub Actions workflows with comprehensive testing and
   - Only packages if:
     - Main branch (always)
     - Non-main branch with `alpha` or `preview` label
+    
 - **Release** - Creates GitHub release and publishes package on merge
   - Creates git tags
   - Generates release notes
