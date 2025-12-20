@@ -34,12 +34,12 @@ public class GridCustomTagsTests : TagHelperTestBase
     }
 
     [Fact]
-    public void ContainerCustomTag_WithFluid_AddsFluidClass()
+    public void ContainerFluidCustomTag_RendersAsDiv_WithContainerFluidClass()
     {
         // Arrange
-        var tagHelper = new ContainerCustomTagHelper { Fluid = true };
+        var tagHelper = new ContainerCustomTagHelper();
         var context = CreateTagHelperContext();
-        var output = CreateTagHelperOutput("container");
+        var output = CreateTagHelperOutput("container-fluid");
 
         // Act
         tagHelper.Process(context, output);
@@ -50,12 +50,28 @@ public class GridCustomTagsTests : TagHelperTestBase
     }
 
     [Fact]
-    public void ContainerCustomTag_WithBreakpoint_AddsBreakpointClass()
+    public void ContainerSmCustomTag_RendersAsDiv_WithContainerSmClass()
     {
         // Arrange
-        var tagHelper = new ContainerCustomTagHelper { Fluid = true, Breakpoint = "md" };
+        var tagHelper = new ContainerCustomTagHelper();
         var context = CreateTagHelperContext();
-        var output = CreateTagHelperOutput("container");
+        var output = CreateTagHelperOutput("container-sm");
+
+        // Act
+        tagHelper.Process(context, output);
+
+        // Assert
+        Assert.Equal("div", output.TagName);
+        Assert.Contains("container-sm", GetClassAttribute(output));
+    }
+
+    [Fact]
+    public void ContainerMdCustomTag_RendersAsDiv_WithContainerMdClass()
+    {
+        // Arrange
+        var tagHelper = new ContainerCustomTagHelper();
+        var context = CreateTagHelperContext();
+        var output = CreateTagHelperOutput("container-md");
 
         // Act
         tagHelper.Process(context, output);
@@ -63,6 +79,54 @@ public class GridCustomTagsTests : TagHelperTestBase
         // Assert
         Assert.Equal("div", output.TagName);
         Assert.Contains("container-md", GetClassAttribute(output));
+    }
+
+    [Fact]
+    public void ContainerLgCustomTag_RendersAsDiv_WithContainerLgClass()
+    {
+        // Arrange
+        var tagHelper = new ContainerCustomTagHelper();
+        var context = CreateTagHelperContext();
+        var output = CreateTagHelperOutput("container-lg");
+
+        // Act
+        tagHelper.Process(context, output);
+
+        // Assert
+        Assert.Equal("div", output.TagName);
+        Assert.Contains("container-lg", GetClassAttribute(output));
+    }
+
+    [Fact]
+    public void ContainerXlCustomTag_RendersAsDiv_WithContainerXlClass()
+    {
+        // Arrange
+        var tagHelper = new ContainerCustomTagHelper();
+        var context = CreateTagHelperContext();
+        var output = CreateTagHelperOutput("container-xl");
+
+        // Act
+        tagHelper.Process(context, output);
+
+        // Assert
+        Assert.Equal("div", output.TagName);
+        Assert.Contains("container-xl", GetClassAttribute(output));
+    }
+
+    [Fact]
+    public void ContainerXxlCustomTag_RendersAsDiv_WithContainerXxlClass()
+    {
+        // Arrange
+        var tagHelper = new ContainerCustomTagHelper();
+        var context = CreateTagHelperContext();
+        var output = CreateTagHelperOutput("container-xxl");
+
+        // Act
+        tagHelper.Process(context, output);
+
+        // Assert
+        Assert.Equal("div", output.TagName);
+        Assert.Contains("container-xxl", GetClassAttribute(output));
     }
 
     [Fact]

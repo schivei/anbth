@@ -3,23 +3,19 @@ using Microsoft.AspNetCore.Razor.TagHelpers;
 namespace Anbth.TagHelpers;
 
 /// <summary>
-/// Tag helper for Bootstrap containers. Activates on presence of 'bs-container' attribute on div elements.
+/// Tag helper for Bootstrap containers.
+/// Supports: bs-container, bs-container-fluid, bs-container-sm, bs-container-md,
+/// bs-container-lg, bs-container-xl, bs-container-xxl on any element.
 /// </summary>
-[HtmlTargetElement("div", Attributes = "bs-container")]
+[HtmlTargetElement("*", Attributes = "bs-container")]
+[HtmlTargetElement("*", Attributes = "bs-container-fluid")]
+[HtmlTargetElement("*", Attributes = "bs-container-sm")]
+[HtmlTargetElement("*", Attributes = "bs-container-md")]
+[HtmlTargetElement("*", Attributes = "bs-container-lg")]
+[HtmlTargetElement("*", Attributes = "bs-container-xl")]
+[HtmlTargetElement("*", Attributes = "bs-container-xxl")]
 public class ContainerTagHelper : TagHelper
 {
-    /// <summary>
-    /// Gets or sets whether the container is fluid (full width).
-    /// </summary>
-    [HtmlAttributeName("bs-fluid")]
-    public bool Fluid { get; set; }
-
-    /// <summary>
-    /// Gets or sets the responsive breakpoint for fluid container.
-    /// </summary>
-    [HtmlAttributeName("bs-breakpoint")]
-    public string? Breakpoint { get; set; }
-
     /// <summary>
     /// Processes the tag helper.
     /// </summary>
@@ -27,25 +23,43 @@ public class ContainerTagHelper : TagHelper
     /// <param name="output">A stateful HTML element used to generate an HTML tag.</param>
     public override void Process(TagHelperContext context, TagHelperOutput output)
     {
-        output.Attributes.RemoveAll("bs-container");
-
-        // Add container class
+        // Determine which attribute is present and add appropriate class
         var classes = new List<string>();
 
-        if (Fluid)
+        if (output.Attributes.ContainsName("bs-container"))
         {
-            if (!string.IsNullOrEmpty(Breakpoint))
-            {
-                classes.Add($"container-{Breakpoint}");
-            }
-            else
-            {
-                classes.Add("container-fluid");
-            }
-        }
-        else
-        {
+            output.Attributes.RemoveAll("bs-container");
             classes.Add("container");
+        }
+        else if (output.Attributes.ContainsName("bs-container-fluid"))
+        {
+            output.Attributes.RemoveAll("bs-container-fluid");
+            classes.Add("container-fluid");
+        }
+        else if (output.Attributes.ContainsName("bs-container-sm"))
+        {
+            output.Attributes.RemoveAll("bs-container-sm");
+            classes.Add("container-sm");
+        }
+        else if (output.Attributes.ContainsName("bs-container-md"))
+        {
+            output.Attributes.RemoveAll("bs-container-md");
+            classes.Add("container-md");
+        }
+        else if (output.Attributes.ContainsName("bs-container-lg"))
+        {
+            output.Attributes.RemoveAll("bs-container-lg");
+            classes.Add("container-lg");
+        }
+        else if (output.Attributes.ContainsName("bs-container-xl"))
+        {
+            output.Attributes.RemoveAll("bs-container-xl");
+            classes.Add("container-xl");
+        }
+        else if (output.Attributes.ContainsName("bs-container-xxl"))
+        {
+            output.Attributes.RemoveAll("bs-container-xxl");
+            classes.Add("container-xxl");
         }
 
         // Merge with existing classes

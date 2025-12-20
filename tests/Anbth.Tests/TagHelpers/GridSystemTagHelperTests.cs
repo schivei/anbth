@@ -27,13 +27,13 @@ public class GridSystemTagHelperTests : TagHelperTestBase
     }
 
     [Fact]
-    public void Container_WithFluid_ShouldAddContainerFluidClass()
+    public void ContainerFluid_ShouldAddContainerFluidClass()
     {
         // Arrange
-        var tagHelper = new ContainerTagHelper { Fluid = true };
+        var tagHelper = new ContainerTagHelper();
         var context = CreateTagHelperContext("div");
         var output = CreateTagHelperOutput("div");
-        output.Attributes.Add("bs-container", "");
+        output.Attributes.Add("bs-container-fluid", "");
 
         // Act
         tagHelper.Process(context, output);
@@ -44,21 +44,21 @@ public class GridSystemTagHelperTests : TagHelperTestBase
     }
 
     [Theory]
-    [InlineData("sm", "container-sm")]
-    [InlineData("md", "container-md")]
-    [InlineData("lg", "container-lg")]
-    [InlineData("xl", "container-xl")]
-    [InlineData("xxl", "container-xxl")]
-    public void Container_WithFluidAndBreakpoint_ShouldAddCorrectClass(
-        string breakpoint,
+    [InlineData("bs-container-sm", "container-sm")]
+    [InlineData("bs-container-md", "container-md")]
+    [InlineData("bs-container-lg", "container-lg")]
+    [InlineData("bs-container-xl", "container-xl")]
+    [InlineData("bs-container-xxl", "container-xxl")]
+    public void Container_WithBreakpointAttribute_ShouldAddCorrectClass(
+        string attribute,
         string expectedClass
     )
     {
         // Arrange
-        var tagHelper = new ContainerTagHelper { Fluid = true, Breakpoint = breakpoint };
+        var tagHelper = new ContainerTagHelper();
         var context = CreateTagHelperContext("div");
         var output = CreateTagHelperOutput("div");
-        output.Attributes.Add("bs-container", "");
+        output.Attributes.Add(attribute, "");
 
         // Act
         tagHelper.Process(context, output);

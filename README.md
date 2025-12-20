@@ -172,22 +172,27 @@ Anbth provides **two ways** to work with Bootstrap's grid system:
 </container>
 
 <!-- Fluid Container -->
-<container fluid="true">
+<container-fluid>
     <row gutter="3">
         <col size="12" md="8">Main Content</col>
         <col size="12" md="4">Sidebar</col>
     </row>
-</container>
+</container-fluid>
 
-<!-- Responsive Breakpoint Container -->
-<container breakpoint="md">
+<!-- Responsive Breakpoint Containers -->
+<container-md><!-- Responsive at md and above -->
     <row gutter-x="2" gutter-y="3">
         <col sm="6" md="4" lg="3">Card 1</col>
         <col sm="6" md="4" lg="3">Card 2</col>
         <col sm="6" md="4" lg="3">Card 3</col>
         <col sm="6" md="4" lg="3">Card 4</col>
     </row>
-</container>
+</container-md>
+
+<!-- Available container tags: -->
+<!-- <container> - Fixed width container -->
+<!-- <container-fluid> - Full width container -->
+<!-- <container-sm>, <container-md>, <container-lg>, <container-xl>, <container-xxl> - Responsive containers -->
 
 <!-- Column with Offset and Order -->
 <container>
@@ -201,10 +206,8 @@ Anbth provides **two ways** to work with Bootstrap's grid system:
 </container>
 ```
 
-**Custom Tag Attributes:**
-- **`<container>`**:
-  - `fluid` - Full width container (boolean)
-  - `breakpoint` - Responsive breakpoint (sm, md, lg, xl, xxl)
+**Custom Tag Options:**
+- **Container Tags**: `<container>`, `<container-fluid>`, `<container-sm>`, `<container-md>`, `<container-lg>`, `<container-xl>`, `<container-xxl>`
   - `id` - Container ID
 - **`<row>`**:
   - `gutter` - Overall gutter size (0-5)
@@ -230,18 +233,24 @@ Anbth provides **two ways** to work with Bootstrap's grid system:
 </div>
 
 <!-- Can be used on section, article, etc. -->
-<section bs-container bs-fluid="true">
+<section bs-container-fluid>
     <article bs-row>
         <aside bs-col="12" bs-col-lg="3">Sidebar</aside>
         <main bs-col="12" bs-col-lg="9">Main Content</main>
     </article>
 </section>
+
+<!-- Responsive container attributes -->
+<section bs-container-md><!-- Responsive at md and above -->
+    <div bs-row bs-gutter="2">
+        <div bs-col="12" bs-col-sm="6">Item 1</div>
+        <div bs-col="12" bs-col-sm="6">Item 2</div>
+    </div>
+</section>
 ```
 
 **Attribute Syntax:**
-- `bs-container` - Activates container
-- `bs-fluid` - Fluid container (boolean)
-- `bs-breakpoint` - Responsive breakpoint
+- **Container Attributes**: `bs-container`, `bs-container-fluid`, `bs-container-sm`, `bs-container-md`, `bs-container-lg`, `bs-container-xl`, `bs-container-xxl`
 - `bs-row` - Activates row
 - `bs-gutter` - Gutter size
 - `bs-col` - Activates column with size

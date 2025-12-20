@@ -3,24 +3,19 @@ using Microsoft.AspNetCore.Razor.TagHelpers;
 namespace Anbth.TagHelpers;
 
 /// <summary>
-/// Custom tag helper for Bootstrap containers using &lt;container&gt; tag.
-/// Renders as a div with container classes.
+/// Custom tag helper for Bootstrap containers.
+/// Supports: &lt;container&gt;, &lt;container-fluid&gt;, &lt;container-sm&gt;, &lt;container-md&gt;,
+/// &lt;container-lg&gt;, &lt;container-xl&gt;, &lt;container-xxl&gt;.
 /// </summary>
 [HtmlTargetElement("container")]
+[HtmlTargetElement("container-fluid")]
+[HtmlTargetElement("container-sm")]
+[HtmlTargetElement("container-md")]
+[HtmlTargetElement("container-lg")]
+[HtmlTargetElement("container-xl")]
+[HtmlTargetElement("container-xxl")]
 public class ContainerCustomTagHelper : TagHelper
 {
-    /// <summary>
-    /// Gets or sets whether the container is fluid (full width).
-    /// </summary>
-    [HtmlAttributeName("fluid")]
-    public bool Fluid { get; set; }
-
-    /// <summary>
-    /// Gets or sets the responsive breakpoint for fluid container (sm, md, lg, xl, xxl).
-    /// </summary>
-    [HtmlAttributeName("breakpoint")]
-    public string? Breakpoint { get; set; }
-
     /// <summary>
     /// Gets or sets the id attribute.
     /// </summary>
@@ -34,25 +29,29 @@ public class ContainerCustomTagHelper : TagHelper
     /// <param name="output">A stateful HTML element used to generate an HTML tag.</param>
     public override void Process(TagHelperContext context, TagHelperOutput output)
     {
+        var tagName = output.TagName;
         output.TagName = "div";
 
-        // Add container class
+        // Add container class based on tag name
         var classes = new List<string>();
 
-        if (Fluid)
-        {
-            if (!string.IsNullOrEmpty(Breakpoint))
-            {
-                classes.Add($"container-{Breakpoint}");
-            }
-            else
-            {
-                classes.Add("container-fluid");
-            }
-        }
-        else
+        if (tagName == "container")
         {
             classes.Add("container");
+        }
+        else if (tagName == "container-fluid")
+        {
+            classes.Add("container-fluid");
+        }
+        else if (
+            tagName == "container-sm"
+            || tagName == "container-md"
+            || tagName == "container-lg"
+            || tagName == "container-xl"
+            || tagName == "container-xxl"
+        )
+        {
+            classes.Add(tagName);
         }
 
         // Set id if provided
