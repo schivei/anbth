@@ -1,0 +1,34 @@
+name: Build and Test
+
+on:
+  push:
+    branches: [ main, develop, 'copilot/**' ]
+  pull_request:
+    branches: [ main, develop ]
+
+jobs:
+  build-and-test:
+    runs-on: ubuntu-latest
+    
+    steps:
+    - name: Checkout code
+      uses: actions/checkout@v4
+      
+    - name: Setup .NET
+      uses: actions/setup-dotnet@v4
+      with:
+        dotnet-version: '10.0.x'
+        
+    - name: Restore dependencies
+      run: dotnet restore src/Anbth/Anbth.csproj
+      
+    - name: Build
+      run: dotnet build src/Anbth/Anbth.csproj --configuration Release --no-restore
+      
+    - name: Run tests
+      run: |
+        if [ -d "tests" ]; then
+          dotnet test --configuration Release --no-build --verbosity normal
+        else
+          echo "No tests found yet"
+        fi

@@ -1,19 +1,26 @@
 # Anbth - ASP.NET Bootstrap 5.3.8 Tag Helpers
 
-[![NuGet](https://img.shields.io/nuget/v/Anbth.svg)](https://www.nuget.org/packages/Anbth/)
+[![Build and Test](https://github.com/schivei/anbth/actions/workflows/build-test.yml/badge.svg)](https://github.com/schivei/anbth/actions/workflows/build-test.yml)
+[![Package](https://github.com/schivei/anbth/actions/workflows/package.yml/badge.svg)](https://github.com/schivei/anbth/actions/workflows/package.yml)
+[![Release](https://github.com/schivei/anbth/actions/workflows/release.yml/badge.svg)](https://github.com/schivei/anbth/actions/workflows/release.yml)
+[![NuGet Version](https://img.shields.io/nuget/v/Anbth.svg)](https://www.nuget.org/packages/Anbth/)
+[![NuGet Downloads](https://img.shields.io/nuget/dt/Anbth.svg)](https://www.nuget.org/packages/Anbth/)
+[![GitHub Release](https://img.shields.io/github/v/release/schivei/anbth)](https://github.com/schivei/anbth/releases)
+[![GitHub Package](https://img.shields.io/badge/GitHub-Package-blue)](https://github.com/schivei/anbth/packages)
 [![License](https://img.shields.io/github/license/schivei/anbth.svg)](LICENSE)
 
-**Anbth** is a comprehensive library of ASP.NET Core Tag Helpers that brings Bootstrap 5.3.8 components and utilities to your Razor views through an intuitive attribute-driven approach. Instead of replacing native HTML tags, Anbth enriches them with Bootstrap functionality via `bs-*` attributes.
+**Anbth** is a comprehensive library of ASP.NET Core Tag Helpers that brings Bootstrap 5.3.8 components and utilities to your Razor views through an intuitive attribute-driven approach. Supports both native HTML tag enhancement via `bs-*` attributes and custom tags for complex components.
 
 ## Features
 
 - ✅ **Bootstrap 5.3.8 Complete Coverage** - All components, forms, and utilities
-- ✅ **Native Tag Enhancement** - Enriches existing HTML tags (div, button, input, etc.) rather than custom tags
-- ✅ **Attribute-Driven API** - Intuitive `bs-*` attributes with strongly-typed enums
+- ✅ **Dual Syntax Support** - Both native tag enhancement (`bs-*` attributes) and custom tags (`<modal>`, `<offcanvas>`, etc.)
+- ✅ **Attribute-Driven API** - Intuitive attributes with strongly-typed enums
 - ✅ **Auto-ID Generation** - Automatic unique IDs for components that need them
 - ✅ **Accessibility First** - Proper ARIA attributes and roles automatically added
 - ✅ **.NET 10** - Built for the latest .NET platform
 - ✅ **IntelliSense Support** - Full XML documentation for all tag helpers and properties
+- ✅ **CI/CD Pipelines** - Automated build, test, package, and release workflows
 
 ## Installation
 
@@ -239,6 +246,33 @@ Add to your `_ViewImports.cshtml`:
 
 ### Modals
 
+Anbth provides two ways to use modals:
+
+#### Option 1: Custom Modal Tag (Recommended)
+
+```cshtml
+<modal size="Large" centered="true" id="myModal">
+    <div class="modal-header">
+        <h5 class="modal-title" id="myModalLabel">Modal Title</h5>
+        <button bs-close bs-dismiss="modal"></button>
+    </div>
+    <div class="modal-body">
+        <p>Modal body text goes here.</p>
+    </div>
+    <div class="modal-footer">
+        <button bs-button bs-variant="Secondary" data-bs-dismiss="modal">Close</button>
+        <button bs-button bs-variant="Primary">Save changes</button>
+    </div>
+</modal>
+
+<!-- Trigger Button -->
+<button bs-button bs-variant="Primary" data-bs-toggle="modal" data-bs-target="#myModal">
+    Launch Modal
+</button>
+```
+
+#### Option 2: Native Div with bs-modal Attribute
+
 ```cshtml
 <!-- Modal -->
 <div bs-modal bs-size="Large" bs-centered="true" id="myModal">
@@ -262,17 +296,37 @@ Add to your `_ViewImports.cshtml`:
 ```
 
 **Attributes:**
-- `bs-modal` - Activates modal
-- `bs-size` - Modal size (Small, Default, Large)
-- `bs-centered` - Vertically center
-- `bs-scrollable` - Make body scrollable
-- `bs-fullscreen` - Fullscreen modal
-- `bs-backdrop` - Show backdrop (default: true)
-- `bs-backdrop-static` - Static backdrop (no dismiss on click)
-- `bs-keyboard` - Close on ESC key (default: true)
-- `bs-fade` - Fade animation (default: true)
+- `size` / `bs-size` - Modal size (Small, Default, Large)
+- `centered` / `bs-centered` - Vertically center
+- `scrollable` / `bs-scrollable` - Make body scrollable
+- `fullscreen` / `bs-fullscreen` - Fullscreen modal
+- `backdrop` / `bs-backdrop` - Show backdrop (default: true)
+- `backdrop-static` / `bs-backdrop-static` - Static backdrop (no dismiss on click)
+- `keyboard` / `bs-keyboard` - Close on ESC key (default: true)
+- `fade` / `bs-fade` - Fade animation (default: true)
 
 ### Offcanvas
+
+#### Option 1: Custom Offcanvas Tag (Recommended)
+
+```cshtml
+<offcanvas placement="start" id="offcanvasExample">
+    <div class="offcanvas-header">
+        <h5 class="offcanvas-title" id="offcanvasExampleLabel">Offcanvas</h5>
+        <button bs-close bs-dismiss="offcanvas"></button>
+    </div>
+    <div class="offcanvas-body">
+        Content goes here.
+    </div>
+</offcanvas>
+
+<!-- Trigger -->
+<button bs-button bs-variant="Primary" data-bs-toggle="offcanvas" data-bs-target="#offcanvasExample">
+    Open Offcanvas
+</button>
+```
+
+#### Option 2: Native Div with bs-offcanvas Attribute
 
 ```cshtml
 <div bs-offcanvas bs-placement="start" id="offcanvasExample">
@@ -292,11 +346,10 @@ Add to your `_ViewImports.cshtml`:
 ```
 
 **Attributes:**
-- `bs-offcanvas` - Activates offcanvas
-- `bs-placement` - Position (start, end, top, bottom)
-- `bs-scroll` - Allow body scroll
-- `bs-backdrop` - Show backdrop
-- `bs-keyboard` - Close on ESC
+- `placement` / `bs-placement` - Position (start, end, top, bottom)
+- `scroll` / `bs-scroll` - Allow body scroll
+- `backdrop` / `bs-backdrop` - Show backdrop
+- `keyboard` / `bs-keyboard` - Close on ESC
 
 ### Dropdowns
 
@@ -650,7 +703,9 @@ The package will be created in `src/Anbth/bin/Release/`.
 
 ## Component Coverage
 
-Anbth provides tag helpers for all Bootstrap 5.3.8 components:
+Anbth provides tag helpers for all Bootstrap 5.3.8 components with **dual syntax support**:
+
+✅ **Components with Custom Tags**: Modal (`<modal>`), Offcanvas (`<offcanvas>`), Accordion (`<accordion>`), Carousel (`<carousel>`), Toast (`<toast>`)
 
 ✅ **Components**: Alerts, Badges, Breadcrumbs, Buttons, Button Groups, Cards, Carousel, Close Button, Collapse, Dropdowns, List Groups, Modals, Navs & Tabs, Navbar, Offcanvas, Pagination, Placeholders, Popovers, Progress, Spinners, Toasts, Tooltips, Accordion
 
@@ -659,6 +714,20 @@ Anbth provides tag helpers for all Bootstrap 5.3.8 components:
 ✅ **Layout**: Containers, Grid (Rows & Columns), Gutters
 
 ✅ **Utilities**: Spacing (Margin/Padding), Display, Flex, Text, Background, Border, Rounding, Shadows
+
+## CI/CD Pipelines
+
+Anbth includes automated GitHub Actions workflows:
+
+- **Build and Test** - Runs on every push and PR to validate code
+- **Package** - Creates NuGet packages on PR with version detection
+  - Version extracted from PR title `[vX.Y.Z]` or auto-incremented
+  - Adds `-preview` suffix for non-main branches
+- **Release** - Creates GitHub release and publishes package on merge
+  - Creates git tags
+  - Generates release notes
+  - Publishes to GitHub Packages
+  - Marks as pre-release for preview versions
 
 ## License
 

@@ -1,0 +1,96 @@
+using Microsoft.AspNetCore.Razor.TagHelpers;
+
+namespace Anbth.TagHelpers;
+
+/// <summary>
+/// Tag helper for Bootstrap offcanvas using custom offcanvas tag.
+/// </summary>
+[HtmlTargetElement("offcanvas")]
+public class OffcanvasCustomTagHelper : TagHelper
+{
+    /// <summary>
+    /// Gets or sets the offcanvas placement.
+    /// </summary>
+    [HtmlAttributeName("placement")]
+    public string Placement { get; set; } = "start";
+
+    /// <summary>
+    /// Gets or sets whether to allow body scroll.
+    /// </summary>
+    [HtmlAttributeName("scroll")]
+    public bool AllowScroll { get; set; }
+
+    /// <summary>
+    /// Gets or sets whether to show backdrop.
+    /// </summary>
+    [HtmlAttributeName("backdrop")]
+    public bool Backdrop { get; set; } = true;
+
+    /// <summary>
+    /// Gets or sets whether backdrop is static.
+    /// </summary>
+    [HtmlAttributeName("backdrop-static")]
+    public bool BackdropStatic { get; set; }
+
+    /// <summary>
+    /// Gets or sets whether keyboard (ESC) closes offcanvas.
+    /// </summary>
+    [HtmlAttributeName("keyboard")]
+    public bool Keyboard { get; set; } = true;
+
+    /// <summary>
+    /// Gets or sets the offcanvas ID.
+    /// </summary>
+    [HtmlAttributeName("id")]
+    public string? Id { get; set; }
+
+    public override void Process(TagHelperContext context, TagHelperOutput output)
+    {
+        output.TagName = "div";
+
+        // Add base offcanvas class
+        var classes = new List<string> { "offcanvas" };
+
+        // Add placement class
+        classes.Add($"offcanvas-{Placement.ToLower()}");
+
+        output.Attributes.SetAttribute("class", string.Join(" ", classes));
+
+        // Add required attributes
+        output.Attributes.SetAttribute("tabindex", "-1");
+
+        // Add or generate ID
+        var offcanvasId = Id;
+        if (string.IsNullOrEmpty(offcanvasId))
+        {
+            offcanvasId = Helpers.BootstrapHelper.GenerateId();
+            output.Attributes.SetAttribute("id", offcanvasId);
+        }
+
+        // Add aria-labelledby if not present
+        if (!output.Attributes.ContainsName("aria-labelledby"))
+        {
+            output.Attributes.SetAttribute("aria-labelledby", $"{offcanvasId}Label");
+        }
+
+        // Add data attributes for options
+        if (AllowScroll)
+        {
+            output.Attributes.SetAttribute("data-bs-scroll", "true");
+        }
+
+        if (BackdropStatic)
+        {
+            output.Attributes.SetAttribute("data-bs-backdrop", "static");
+        }
+        else if (!Backdrop)
+        {
+            output.Attributes.SetAttribute("data-bs-backdrop", "false");
+        }
+
+        if (!Keyboard)
+        {
+            output.Attributes.SetAttribute("data-bs-keyboard", "false");
+        }
+    }
+}

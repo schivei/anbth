@@ -1,0 +1,100 @@
+name: Package
+
+on:
+  pull_request:
+    branches: [ main, develop ]
+    types: [ opened, synchronize, reopened ]
+
+jobs:
+  build-and-test:
+    runs-on: ubuntu-latest
+    
+    steps:
+    - name: Checkout code
+      uses: actions/checkout@v4
+      with:
+        fetch-depth: 0
+      
+    - name: Setup .NET
+      uses: actions/setup-dotnet@v4
+      with:
+        dotnet-version: '10.0.x'
+        
+    - name: Restore dependencies
+      run: dotnet restore src/Anbth/Anbth.csproj
+      
+    - name: Build
+      run: dotnet build src/Anbth/Anbth.csproj --configuration Release --no-restore
+      
+    - name: Run tests
+      run: |
+        if [ -d "tests" ]; then
+          dotnet test --configuration Release --no-build --verbosity normal
+        else
+          echo "No tests found yet"
+        fi
+
+  package:
+    needs: build-and-test
+    runs-on: ubuntu-latest
+    if: github.event_name == 'pull_request'
+    
+    steps:
+    - name: Checkout code
+      uses: actions/checkout@v4
+      with:
+        fetch-depth: 0
+        
+    - name: Setup .NET
+      uses: actions/setup-dotnet@v4
+      with:
+        dotnet-version: '10.0.x'
+    
+    - name: Extract version from PR title
+      id: extract-version
+      run: |
+        PR_TITLE="${{ github.event.pull_request.title }}"
+        echo "PR Title: $PR_TITLE"
+        
+        # Extract version from [vX.Y.Z] pattern
+        if [[ "$PR_TITLE" =~ \[v([0-9]+\.[0-9]+\.[0-9]+)\] ]]; then
+          VERSION="${BASH_REMATCH[1]}"
+          echo "Extracted version: $VERSION"
+        else
+          # Get latest tag or default to 0.1.0
+          LATEST_TAG=$(git describe --tags --abbrev=0 2>/dev/null || echo "v0.1.0")
+          VERSION="${LATEST_TAG#v}"
+          # Increment patch version
+          IFS='.' read -ra VERSION_PARTS <<< "$VERSION"
+          MAJOR="${VERSION_PARTS[0]}"
+          MINOR="${VERSION_PARTS[1]}"
+          PATCH="${VERSION_PARTS[2]}"
+          PATCH=$((PATCH + 1))
+          VERSION="$MAJOR.$MINOR.$PATCH"
+          echo "Incremented version: $VERSION"
+        fi
+        
+        # Add -preview suffix for non-main branches
+        if [ "${{ github.base_ref }}" != "main" ]; then
+          VERSION="$VERSION-preview"
+        fi
+        
+        echo "version=$VERSION" >> $GITHUB_OUTPUT
+        echo "Final version: $VERSION"
+    
+    - name: Update project version
+      run: |
+        sed -i 's/<Version>.*<\/Version>/<Version>${{ steps.extract-version.outputs.version }}<\/Version>/' src/Anbth/Anbth.csproj
+        
+    - name: Build and Pack
+      run: |
+        dotnet restore src/Anbth/Anbth.csproj
+        dotnet build src/Anbth/Anbth.csproj --configuration Release --no-restore
+        dotnet pack src/Anbth/Anbth.csproj --configuration Release --no-build --output ./artifacts
+        
+    - name: Upload artifacts
+      uses: actions/upload-artifact@v4
+      with:
+        name: nuget-package
+        path: ./artifacts/*.nupkg
+        retention-days: 90
