@@ -84,8 +84,8 @@ public class ModalCustomTagHelper : TagHelper
         if (string.IsNullOrEmpty(modalId))
         {
             modalId = Helpers.BootstrapHelper.GenerateId();
-            output.Attributes.SetAttribute("id", modalId);
         }
+        output.Attributes.SetAttribute("id", modalId);
 
         // Add aria-labelledby if not present
         if (!output.Attributes.ContainsName("aria-labelledby"))

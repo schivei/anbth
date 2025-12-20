@@ -64,8 +64,8 @@ public class OffcanvasCustomTagHelper : TagHelper
         if (string.IsNullOrEmpty(offcanvasId))
         {
             offcanvasId = Helpers.BootstrapHelper.GenerateId();
-            output.Attributes.SetAttribute("id", offcanvasId);
         }
+        output.Attributes.SetAttribute("id", offcanvasId);
 
         // Add aria-labelledby if not present
         if (!output.Attributes.ContainsName("aria-labelledby"))

@@ -248,21 +248,21 @@ Add to your `_ViewImports.cshtml`:
 
 Anbth provides two ways to use modals:
 
-#### Option 1: Custom Modal Tag (Recommended)
+#### Option 1: Custom Modal Tag with Sub-Tags (Recommended)
 
 ```cshtml
 <modal size="Large" centered="true" id="myModal">
-    <div class="modal-header">
-        <h5 class="modal-title" id="myModalLabel">Modal Title</h5>
+    <modal-header>
+        <modal-title id="myModalLabel">Modal Title</modal-title>
         <button bs-close bs-dismiss="modal"></button>
-    </div>
-    <div class="modal-body">
+    </modal-header>
+    <modal-body>
         <p>Modal body text goes here.</p>
-    </div>
-    <div class="modal-footer">
+    </modal-body>
+    <modal-footer>
         <button bs-button bs-variant="Secondary" data-bs-dismiss="modal">Close</button>
         <button bs-button bs-variant="Primary">Save changes</button>
-    </div>
+    </modal-footer>
 </modal>
 
 <!-- Trigger Button -->
@@ -270,6 +270,12 @@ Anbth provides two ways to use modals:
     Launch Modal
 </button>
 ```
+
+**Available Sub-Tags:**
+- `<modal-header>` - Modal header section
+- `<modal-title>` - Modal title (renders as h5)
+- `<modal-body>` - Modal body content
+- `<modal-footer>` - Modal footer with actions
 
 #### Option 2: Native Div with bs-modal Attribute
 
@@ -307,17 +313,17 @@ Anbth provides two ways to use modals:
 
 ### Offcanvas
 
-#### Option 1: Custom Offcanvas Tag (Recommended)
+#### Option 1: Custom Offcanvas Tag with Sub-Tags (Recommended)
 
 ```cshtml
 <offcanvas placement="start" id="offcanvasExample">
-    <div class="offcanvas-header">
-        <h5 class="offcanvas-title" id="offcanvasExampleLabel">Offcanvas</h5>
+    <offcanvas-header>
+        <offcanvas-title id="offcanvasExampleLabel">Offcanvas</offcanvas-title>
         <button bs-close bs-dismiss="offcanvas"></button>
-    </div>
-    <div class="offcanvas-body">
+    </offcanvas-header>
+    <offcanvas-body>
         Content goes here.
-    </div>
+    </offcanvas-body>
 </offcanvas>
 
 <!-- Trigger -->
@@ -325,6 +331,11 @@ Anbth provides two ways to use modals:
     Open Offcanvas
 </button>
 ```
+
+**Available Sub-Tags:**
+- `<offcanvas-header>` - Offcanvas header section
+- `<offcanvas-title>` - Offcanvas title (renders as h5)
+- `<offcanvas-body>` - Offcanvas body content
 
 #### Option 2: Native Div with bs-offcanvas Attribute
 
