@@ -23,7 +23,8 @@ public class ThemeTagHelper : TagHelper
     /// <param name="options">The Bootstrap theme options.</param>
     public ThemeTagHelper(IOptions<BootstrapThemeOptions> options)
     {
-        _options = options.Value;
+        ArgumentNullException.ThrowIfNull(options);
+        _options = options.Value ?? new BootstrapThemeOptions();
     }
 
     /// <summary>
@@ -37,7 +38,7 @@ public class ThemeTagHelper : TagHelper
         output.Attributes.SetAttribute("data-bs-theme", Name);
 
         // Apply CSS variables if configured
-        if (_options.CssVariables.Count > 0)
+        if (_options?.CssVariables?.Count > 0)
         {
             var styleValue = string.Join("; ", _options.CssVariables.Select(kvp => $"{kvp.Key}: {kvp.Value}"));
             
