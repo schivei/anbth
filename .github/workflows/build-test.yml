@@ -28,6 +28,14 @@ jobs:
     - name: Build
       run: dotnet build src/Anbth/Anbth.csproj --configuration Release --no-restore
       
+    - name: Build tests
+      run: |
+        if [ -d "tests" ]; then
+          dotnet build tests/Anbth.Tests/Anbth.Tests.csproj --configuration Release --no-restore
+        else
+          echo "No tests found yet"
+        fi
+    
     - name: Run tests with coverage
       run: |
         if [ -d "tests" ]; then

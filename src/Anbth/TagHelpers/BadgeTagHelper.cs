@@ -3,9 +3,10 @@ using Microsoft.AspNetCore.Razor.TagHelpers;
 namespace Anbth.TagHelpers;
 
 /// <summary>
-/// Tag helper for Bootstrap badges. Activates on presence of 'bs-badge' attribute on span elements.
+/// Tag helper for Bootstrap badges. Activates on presence of 'bs-badge' attribute on span or a elements.
 /// </summary>
 [HtmlTargetElement("span", Attributes = "bs-badge")]
+[HtmlTargetElement("a", Attributes = "bs-badge")]
 public class BadgeTagHelper : TagHelper
 {
     /// <summary>

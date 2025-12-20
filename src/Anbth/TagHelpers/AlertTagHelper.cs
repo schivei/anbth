@@ -3,9 +3,12 @@ using Microsoft.AspNetCore.Razor.TagHelpers;
 namespace Anbth.TagHelpers;
 
 /// <summary>
-/// Tag helper for Bootstrap alerts. Activates on presence of 'bs' attribute on div elements.
+/// Tag helper for Bootstrap alerts. Activates on presence of 'bs-alert' attribute on div, section, article, or aside elements.
 /// </summary>
 [HtmlTargetElement("div", Attributes = "bs-alert")]
+[HtmlTargetElement("section", Attributes = "bs-alert")]
+[HtmlTargetElement("article", Attributes = "bs-alert")]
+[HtmlTargetElement("aside", Attributes = "bs-alert")]
 public class AlertTagHelper : TagHelper
 {
     /// <summary>

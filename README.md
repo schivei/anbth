@@ -104,25 +104,50 @@ Add to your `_ViewImports.cshtml`:
 
 ## Component Examples
 
-### Alerts
+### Alerts (Hybrid)
 
+Alerts support both custom tags and attributes for maximum flexibility.
+
+**Custom Tag Syntax (for divs):**
 ```cshtml
 <!-- Basic Alert -->
+<alert variant="Success">
+    Operation completed successfully!
+</alert>
+
+<!-- Dismissible Alert with Fade -->
+<alert variant="Warning" dismissible="true" fade="true" id="my-alert">
+    <strong>Warning!</strong> Something needs your attention.
+</alert>
+```
+
+**Attribute Syntax (for semantic HTML):**
+```cshtml
+<!-- On div -->
 <div bs-alert bs-variant="Info">
     This is an info alert.
 </div>
 
-<!-- Dismissible Alert with Fade -->
-<div bs-alert bs-variant="Warning" bs-dismissible="true" bs-fade="true">
-    <strong>Warning!</strong> Something needs your attention.
-</div>
+<!-- On section -->
+<section bs-alert bs-variant="Danger" bs-dismissible="true">
+    <strong>Error!</strong> Something went wrong.
+</section>
+
+<!-- On article or aside -->
+<article bs-alert bs-variant="Success">
+    Article content with alert styling.
+</article>
 ```
 
-**Attributes:**
-- `bs-alert` - Activates the alert tag helper
-- `bs-variant` - Color scheme (Primary, Secondary, Success, Danger, Warning, Info, Light, Dark)
-- `bs-dismissible` - Makes alert dismissible with close button
-- `bs-fade` - Enables fade animation (default: true)
+**Properties:**
+- `variant` / `bs-variant` - Color scheme (Primary, Secondary, Success, Danger, Warning, Info, Light, Dark)
+- `dismissible` / `bs-dismissible` - Makes alert dismissible with close button
+- `fade` / `bs-fade` - Enables fade animation (default: true)
+- `id` - Custom ID (auto-generated if not provided)
+
+**Supported Elements:**
+- Custom tag: `<alert>`
+- Attributes: `div`, `section`, `article`, `aside`
 
 ### Buttons
 
@@ -651,15 +676,44 @@ new bootstrap.Tooltip(document.getElementById('manual-tooltip'));
 <span bs-spinner bs-size="Small" bs-variant="Secondary"></span>
 ```
 
-### Badges
+### Badges (Hybrid)
 
+Badges support both custom tags and attributes, and can be used on `<span>` and `<a>` elements.
+
+**Custom Tag Syntax:**
 ```cshtml
 <!-- Basic Badge -->
-<span bs-badge bs-variant="Primary">Primary</span>
+<badge variant="Primary">New</badge>
 
 <!-- Pill Badge -->
+<badge variant="Success" pill="true">5</badge>
+
+<!-- Badge with ID -->
+<badge variant="Danger" id="notification-badge">99+</badge>
+```
+
+**Attribute Syntax:**
+```cshtml
+<!-- On span -->
+<span bs-badge bs-variant="Primary">Primary</span>
+
+<!-- On anchor (link badge) -->
+<a href="/notifications" bs-badge bs-variant="Danger" bs-pill="true">
+    99+
+</a>
+
+<!-- Pill badge on span -->
 <span bs-badge bs-variant="Success" bs-pill="true">Success</span>
 ```
+
+**Properties:**
+- `variant` / `bs-variant` - Color scheme (Primary, Secondary, Success, Danger, Warning, Info, Light, Dark)
+- `pill` / `bs-pill` - Rounded pill styling
+- `id` - Custom ID
+
+**Supported Elements:**
+- Custom tag: `<badge>` (renders as `<span>`)
+- Attributes: `span`, `a`
 
 ### List Groups
 
@@ -826,15 +880,43 @@ The package will be created in `src/Anbth/bin/Release/`.
 
 ### Code Formatting
 
-The project uses **CSharpier** for automatic code formatting. It runs automatically on every build via an MSBuild task.
+The project uses **CSharpier** for automatic code formatting.
 
-To manually format the code:
+**Automatic Formatting on Build:**
+CSharpier runs automatically on every build via an MSBuild task defined in the project file.
+
+**Pre-Commit Hook:**
+A Git pre-commit hook automatically formats code before committing:
+
+```bash
+# Enable the pre-commit hook
+git config core.hooksPath .githooks
+```
+
+The hook will:
+1. Check if any C# files need formatting
+2. Run CSharpier if needed
+3. Re-stage formatted files
+4. Continue with the commit
+
+**Manual Formatting:**
 ```bash
 dotnet tool restore
-dotnet csharpier format .
+dotnet csharpier .
 ```
 
 Configuration is in `.csharpierrc.json` at the repository root.
+
+### EditorConfig
+
+The project includes a comprehensive `.editorconfig` file with:
+- **C# Coding Conventions**: var preferences, expression-bodied members, pattern matching, null-checking
+- **Code Style Rules**: File-scoped namespaces, primary constructors, using directives placement
+- **Formatting Rules**: Indentation, spacing, new lines, wrapping
+- **Naming Conventions**: PascalCase for types, camelCase with underscore for private fields, interfaces with 'I' prefix
+- **Analyzer Rules**: All configured for warnings/suggestions
+
+IDE support ensures consistent code style across the team.
 
 ## Requirements
 
@@ -845,15 +927,33 @@ Configuration is in `.csharpierrc.json` at the repository root.
 
 Anbth provides tag helpers for all Bootstrap 5.3.8 components with **hybrid/dual syntax support**:
 
-✅ **Components with Custom Tags**: Modal (`<modal>` with sub-tags), Offcanvas (`<offcanvas>` with sub-tags), Accordion (`<accordion>`), Carousel (`<carousel>`), Toast (`<toast>` with sub-tags)
+✅ **Hybrid Components with Custom Tags** (support both `<component>` tags AND `bs-*` attributes):
+- Alert (`<alert>` or `bs-alert` on div/section/article/aside)
+- Badge (`<badge>` or `bs-badge` on span/a)
+- Input Group (`<input-group>` or `bs-input-group`)
+- Button Group (`<button-group>` or `bs-btn-group`)
+- Card (`<card>` or `bs-card`)
+- Dropdown (`<dropdown>` or `bs-dropdown`)
+- Collapse (`<collapse>` or `bs-collapse`)
+- List Group (`<list-group>` or `bs-list-group`)
 
-✅ **Grid System with Custom Tags**: Container (`<container>`), Row (`<row>`), Column (`<col>`) - **Hybrid approach**: use custom tags for divs, or `bs-*` attributes for semantic HTML elements
+✅ **Components with Custom Tags and Sub-Tags**:
+- Modal (`<modal>` with `<modal-header>`, `<modal-body>`, `<modal-footer>`, `<modal-title>`)
+- Offcanvas (`<offcanvas>` with `<offcanvas-header>`, `<offcanvas-body>`, `<offcanvas-title>`)
+- Accordion (`<accordion>` with `<accordion-item>`)
+- Carousel (`<carousel>` with `<carousel-item>`)
+- Toast (`<toast>` with `<toast-header>`, `<toast-body>`)
 
-✅ **Components**: Alerts, Badges, Breadcrumbs, Buttons, Button Groups, Cards, Carousel, Close Button, Collapse, Dropdowns, List Groups, Modals, Navs & Tabs, Navbar, Offcanvas, Pagination, Placeholders, Popovers, Progress, Spinners, Toasts, Tooltips, Accordion
+✅ **Grid System** (Hybrid approach - custom tags for divs, attributes for semantic HTML):
+- Container (`<container>`, `<container-fluid>`, `<container-sm/md/lg/xl/xxl>` or `bs-container*` attributes)
+- Row (`<row>` or `bs-row`)
+- Column (`<col>` or `bs-col` with responsive breakpoints)
+
+✅ **Attribute-Based Components**:
+- Buttons, Breadcrumbs, Close Button, Navs & Tabs, Navbar, Pagination, Placeholders, Progress, Spinners
+- **Auto-Initializing**: Tooltips, Popovers (with JavaScript injection and `no-init` option)
 
 ✅ **Forms**: Form Controls, Select, Checkboxes, Radios, Switches, Floating Labels, Input Groups, Validation, Range, File Input
-
-✅ **Layout**: Containers (`<container>` or `bs-container`), Grid System with hybrid approach - Rows (`<row>` or `bs-row`), Columns (`<col>` or `bs-col`), Gutters
 
 ✅ **Utilities**: Spacing (Margin/Padding), Display, Flex, Text, Background, Border, Rounding, Shadows
 
