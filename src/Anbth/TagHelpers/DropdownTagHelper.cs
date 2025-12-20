@@ -14,7 +14,7 @@ public class DropdownTagHelper : TagHelper
     /// Gets or sets the dropdown direction.
     /// </summary>
     [HtmlAttributeName("bs-direction")]
-    public string Direction { get; set; } = "down";
+    public Enums.DropdownDirection Direction { get; set; } = Enums.DropdownDirection.Down;
 
     /// <summary>
     /// Gets or sets whether to auto close on click.
@@ -31,19 +31,18 @@ public class DropdownTagHelper : TagHelper
             // Add dropdown classes
             var classes = new List<string>();
 
-            switch (Direction.ToLower())
+            switch (Direction)
             {
-                case "up":
+                case Enums.DropdownDirection.Up:
                     classes.Add("dropup");
                     break;
-                case "end":
-                case "right":
+                case Enums.DropdownDirection.End:
                     classes.Add("dropend");
                     break;
-                case "start":
-                case "left":
+                case Enums.DropdownDirection.Start:
                     classes.Add("dropstart");
                     break;
+                case Enums.DropdownDirection.Down:
                 default:
                     classes.Add("dropdown");
                     break;
