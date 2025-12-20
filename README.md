@@ -490,38 +490,49 @@ Anbth provides two ways to use modals:
 
 ### Tooltips and Popovers
 
-**Note:** Tooltips and popovers require JavaScript initialization. Add this to your page:
-
-```html
-<script>
-// Initialize tooltips
-var tooltipTriggerList = [].slice.call(document.querySelectorAll('[data-bs-toggle="tooltip"]'))
-var tooltipList = tooltipTriggerList.map(function (tooltipTriggerEl) {
-    return new bootstrap.Tooltip(tooltipTriggerEl)
-})
-
-// Initialize popovers
-var popoverTriggerList = [].slice.call(document.querySelectorAll('[data-bs-toggle="popover"]'))
-var popoverList = popoverTriggerList.map(function (popoverTriggerEl) {
-    return new bootstrap.Popover(popoverTriggerEl)
-})
-</script>
-```
+**Auto-Initialization:** Tooltips and popovers are **automatically initialized** by default! The tag helpers inject the necessary JavaScript after each element.
 
 ```cshtml
-<!-- Tooltip -->
+<!-- Tooltip - Auto-initialized -->
 <button bs-button bs-variant="Secondary" bs-tooltip="Tooltip text" bs-tooltip-placement="Top">
     Hover me
 </button>
 
-<!-- Popover -->
+<!-- Popover - Auto-initialized -->
 <button bs-button bs-variant="Primary" 
         bs-popover="Popover content text" 
         bs-popover-title="Popover Title"
         bs-popover-placement="Right">
     Click me
 </button>
+
+<!-- Custom trigger -->
+<button bs-button bs-variant="Info" 
+        bs-tooltip="Click to see tooltip" 
+        bs-tooltip-trigger="click">
+    Click me for tooltip
+</button>
+
+<!-- Disable auto-initialization (if you want manual control) -->
+<button bs-button bs-variant="Warning" 
+        bs-tooltip="Manual tooltip" 
+        bs-tooltip-no-init="true"
+        id="manual-tooltip">
+    Manual initialization
+</button>
+
+<script>
+// Only needed if you use bs-tooltip-no-init or bs-popover-no-init
+new bootstrap.Tooltip(document.getElementById('manual-tooltip'));
+</script>
 ```
+
+**Available Attributes:**
+- `bs-tooltip` / `bs-popover` - Content text
+- `bs-tooltip-placement` / `bs-popover-placement` - Position (Top, Bottom, Left, Right, Auto, etc.)
+- `bs-tooltip-trigger` / `bs-popover-trigger` - Trigger event (hover, click, focus, etc.)
+- `bs-tooltip-no-init` / `bs-popover-no-init` - Disable auto-initialization
+- `bs-popover-title` - Popover title (popover only)
 
 ### Navigation
 
