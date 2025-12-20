@@ -57,9 +57,9 @@ chmod +x .githooks/pre-commit
 ### What the Pre-Commit Hook Does
 
 1. Checks if CSharpier is available
-2. Runs `dotnet csharpier . --check` to see if any files need formatting
+2. Runs `dotnet csharpier check .` to see if any files need formatting
 3. If files need formatting:
-   - Runs `dotnet csharpier .` to format all C# files
+   - Runs `dotnet csharpier format .` to format all C# files
    - Re-stages the formatted files with `git add -u`
    - Continues with the commit
 
@@ -69,7 +69,13 @@ You can also format files manually at any time:
 
 ```bash
 dotnet tool restore
-dotnet csharpier .
+dotnet csharpier format .
+```
+
+To check formatting without making changes:
+
+```bash
+dotnet csharpier check .
 ```
 
 ### Skipping the Hook
@@ -86,5 +92,5 @@ The build process also includes CSharpier formatting as a build target, ensuring
 
 ```yaml
 - name: Format check (CSharpier)
-  run: dotnet csharpier --check .
+  run: dotnet csharpier check .
 ```

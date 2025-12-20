@@ -12,11 +12,11 @@ if %errorlevel% neq 0 (
 
 REM Run CSharpier on all staged C# files
 dotnet tool restore >nul 2>&1
-dotnet csharpier . --check >nul 2>&1
+dotnet csharpier check . >nul 2>&1
 
 if %errorlevel% neq 0 (
     echo Formatting files with CSharpier...
-    dotnet csharpier .
+    dotnet csharpier format .
     
     REM Add formatted files back to staging
     git add -u

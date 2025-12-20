@@ -918,10 +918,17 @@ See `.githooks/README.md` for detailed setup instructions for your platform.
 **Manual Formatting:**
 ```bash
 dotnet tool restore
-dotnet csharpier .
+dotnet csharpier format .
+```
+
+**Format Check (Validation Only):**
+```bash
+dotnet csharpier check .
 ```
 
 Configuration is in `.csharpierrc.json` at the repository root.
+
+**Note:** The `csharpier check` command validates formatting without making changes, while `csharpier format` applies formatting changes to files.
 
 ### EditorConfig
 

@@ -13,11 +13,11 @@ fi
 
 # Run CSharpier on all staged C# files
 dotnet tool restore > /dev/null 2>&1
-dotnet csharpier . --check > /dev/null 2>&1
+dotnet csharpier check . > /dev/null 2>&1
 
 if [ $? -ne 0 ]; then
     echo "Formatting files with CSharpier..."
-    dotnet csharpier .
+    dotnet csharpier format .
     
     # Add formatted files back to staging
     git add -u

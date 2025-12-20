@@ -12,11 +12,11 @@ if (-not $dotnetCmd) {
 
 # Run CSharpier on all staged C# files
 dotnet tool restore *>$null
-$checkResult = dotnet csharpier . --check *>&1
+$checkResult = dotnet csharpier check . *>&1
 
 if ($LASTEXITCODE -ne 0) {
     Write-Host "Formatting files with CSharpier..." -ForegroundColor Yellow
-    dotnet csharpier .
+    dotnet csharpier format .
     
     # Add formatted files back to staging
     git add -u
