@@ -153,3 +153,10 @@ jobs:
         dotnet nuget push ./artifacts/*.nupkg --source "github" --skip-duplicate
       env:
         GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+    - name: Publish to NuGet
+      if: steps.check-labels.outputs.should_release == 'true' && steps.extract-version.outputs.is_prerelease == 'false'
+      env:
+        NUGET_API_KEY: ${{ secrets.NUGET_API_KEY }}
+      run: |
+        dotnet nuget push ./artifacts/*.nupkg --api-key "$NUGET_API_KEY" --source "https://api.nuget.org/v3/index.json" --skip-duplicate
