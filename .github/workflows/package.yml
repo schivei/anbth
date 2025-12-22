@@ -31,7 +31,6 @@ jobs:
         if [ -d "tests" ]; then
           dotnet test tests/Anbth.Tests/Anbth.Tests.csproj \
             --configuration Release \
-            --no-build \
             --verbosity normal \
             --collect:"XPlat Code Coverage" \
             --results-directory ./coverage
