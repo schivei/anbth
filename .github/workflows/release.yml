@@ -1,0 +1,155 @@
+name: Release
+
+on:
+  pull_request:
+    types: [ closed ]
+    branches: [ main, develop ]
+
+jobs:
+  release:
+    if: github.event.pull_request.merged == true
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      packages: write
+      
+    steps:
+    - name: Checkout code
+      uses: actions/checkout@v4
+      with:
+        fetch-depth: 0
+        
+    - name: Setup .NET
+      uses: actions/setup-dotnet@v4
+      with:
+        dotnet-version: '10.x'
+    
+    - name: Check labels and determine release type
+      id: check-labels
+      run: |
+        LABELS="${{ join(github.event.pull_request.labels.*.name, ',') }}"
+        echo "PR Labels: $LABELS"
+        
+        BASE_REF="${{ github.base_ref }}"
+        echo "Base branch: $BASE_REF"
+        
+        # Check if alpha or preview label exists
+        HAS_ALPHA=false
+        HAS_PREVIEW=false
+        if [[ "$LABELS" == *"alpha"* ]]; then
+          HAS_ALPHA=true
+        fi
+        if [[ "$LABELS" == *"preview"* ]]; then
+          HAS_PREVIEW=true
+        fi
+        
+        # Determine if should release
+        SHOULD_RELEASE=false
+        if [ "$BASE_REF" == "main" ]; then
+          # Main branch: always release
+          SHOULD_RELEASE=true
+        else
+          # Non-main branch: only release if has label
+          if [ "$HAS_ALPHA" == "true" ] || [ "$HAS_PREVIEW" == "true" ]; then
+            SHOULD_RELEASE=true
+          fi
+        fi
+        
+        echo "has_alpha=$HAS_ALPHA" >> $GITHUB_OUTPUT
+        echo "has_preview=$HAS_PREVIEW" >> $GITHUB_OUTPUT
+        echo "should_release=$SHOULD_RELEASE" >> $GITHUB_OUTPUT
+        echo "Should release: $SHOULD_RELEASE"
+    
+    - name: Extract version from PR title
+      id: extract-version
+      if: steps.check-labels.outputs.should_release == 'true'
+      run: |
+        PR_TITLE="${{ github.event.pull_request.title }}"
+        echo "PR Title: $PR_TITLE"
+        
+        # Extract version from [vX.Y.Z] pattern
+        if [[ "$PR_TITLE" =~ \[v([0-9]+\.[0-9]+\.[0-9]+)\] ]]; then
+          VERSION="${BASH_REMATCH[1]}"
+          echo "Extracted version: $VERSION"
+        else
+          # Get latest tag or default to 0.1.0
+          LATEST_TAG=$(git describe --tags --abbrev=0 2>/dev/null || echo "v0.1.0")
+          VERSION="${LATEST_TAG#v}"
+          # Increment patch version
+          IFS='.' read -ra VERSION_PARTS <<< "$VERSION"
+          MAJOR="${VERSION_PARTS[0]}"
+          MINOR="${VERSION_PARTS[1]}"
+          PATCH="${VERSION_PARTS[2]}"
+          PATCH=$((PATCH + 1))
+          VERSION="$MAJOR.$MINOR.$PATCH"
+          echo "Incremented version: $VERSION"
+        fi
+        
+        # Determine suffix based on labels and branch
+        IS_PRERELEASE="false"
+        SUFFIX=""
+        RELEASE_NAME="v$VERSION"
+        
+        if [ "${{ steps.check-labels.outputs.has_alpha }}" == "true" ]; then
+          SUFFIX="-alpha"
+          IS_PRERELEASE="true"
+          RELEASE_NAME="v$VERSION (Alpha)"
+        elif [ "${{ steps.check-labels.outputs.has_preview }}" == "true" ]; then
+          SUFFIX="-preview"
+          IS_PRERELEASE="true"
+          RELEASE_NAME="v$VERSION (Preview)"
+        elif [ "${{ github.base_ref }}" != "main" ]; then
+          # Non-main branch without label shouldn't get here, but just in case
+          SUFFIX="-preview"
+          IS_PRERELEASE="true"
+          RELEASE_NAME="v$VERSION (Preview)"
+        fi
+        
+        VERSION="$VERSION$SUFFIX"
+        
+        echo "version=$VERSION" >> $GITHUB_OUTPUT
+        echo "tag=v$VERSION" >> $GITHUB_OUTPUT
+        echo "is_prerelease=$IS_PRERELEASE" >> $GITHUB_OUTPUT
+        echo "release_name=$RELEASE_NAME" >> $GITHUB_OUTPUT
+        echo "Final version: $VERSION"
+    
+    - name: Update project version
+      if: steps.check-labels.outputs.should_release == 'true'
+      run: |
+        sed -i 's/<Version>.*<\/Version>/<Version>${{ steps.extract-version.outputs.version }}<\/Version>/' src/Anbth/Anbth.csproj
+        
+    - name: Build and Pack
+      if: steps.check-labels.outputs.should_release == 'true'
+      run: |
+        dotnet restore src/Anbth/Anbth.csproj
+        dotnet build src/Anbth/Anbth.csproj --configuration Release --no-restore
+        dotnet pack src/Anbth/Anbth.csproj --configuration Release --no-build --output ./artifacts
+    
+    - name: Create Git Tag
+      if: steps.check-labels.outputs.should_release == 'true'
+      run: |
+        git config user.name "github-actions[bot]"
+        git config user.email "github-actions[bot]@users.noreply.github.com"
+        git tag -a "${{ steps.extract-version.outputs.tag }}" -m "Release ${{ steps.extract-version.outputs.tag }}"
+        git push origin "${{ steps.extract-version.outputs.tag }}"
+        
+    - name: Create GitHub Release
+      if: steps.check-labels.outputs.should_release == 'true'
+      uses: softprops/action-gh-release@v1
+      with:
+        tag_name: ${{ steps.extract-version.outputs.tag }}
+        name: ${{ steps.extract-version.outputs.release_name }}
+        files: ./artifacts/*.nupkg
+        draft: false
+        prerelease: ${{ steps.extract-version.outputs.is_prerelease == 'true' }}
+        generate_release_notes: true
+      env:
+        GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        
+    - name: Publish to GitHub Packages
+      if: steps.check-labels.outputs.should_release == 'true'
+      run: |
+        dotnet nuget add source --username ${{ github.repository_owner }} --password ${{ secrets.GITHUB_TOKEN }} --store-password-in-clear-text --name github "https://nuget.pkg.github.com/${{ github.repository_owner }}/index.json"
+        dotnet nuget push ./artifacts/*.nupkg --source "github" --skip-duplicate
+      env:
+        GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}

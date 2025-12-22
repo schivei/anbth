@@ -1,0 +1,160 @@
+name: Package
+
+on:
+  pull_request:
+    branches: [ main, develop ]
+    types: [ opened, synchronize, reopened ]
+
+jobs:
+  build-and-test:
+    runs-on: ubuntu-latest
+    
+    steps:
+    - name: Checkout code
+      uses: actions/checkout@v4
+      with:
+        fetch-depth: 0
+      
+    - name: Setup .NET
+      uses: actions/setup-dotnet@v4
+      with:
+        dotnet-version: '10.x'
+        
+    - name: Restore dependencies
+      run: dotnet restore src/Anbth/Anbth.csproj
+      
+    - name: Build
+      run: dotnet build src/Anbth/Anbth.csproj --configuration Release --no-restore
+      
+    - name: Run tests with coverage
+      run: |
+        if [ -d "tests" ]; then
+          dotnet test tests/Anbth.Tests/Anbth.Tests.csproj \
+            --configuration Release \
+            --verbosity normal \
+            --collect:"XPlat Code Coverage" \
+            --results-directory ./coverage
+        else
+          echo "No tests found yet"
+        fi
+    
+    - name: Upload coverage to workflow
+      if: always() && hashFiles('coverage/**/*.xml') != ''
+      uses: actions/upload-artifact@v4
+      with:
+        name: test-coverage-package
+        path: coverage/**/coverage.cobertura.xml
+        retention-days: 30
+
+  package:
+    needs: build-and-test
+    runs-on: ubuntu-latest
+    if: github.event_name == 'pull_request'
+    
+    steps:
+    - name: Checkout code
+      uses: actions/checkout@v4
+      with:
+        fetch-depth: 0
+        
+    - name: Setup .NET
+      uses: actions/setup-dotnet@v4
+      with:
+        dotnet-version: '10.x'
+    
+    - name: Check labels and determine if should package
+      id: check-labels
+      run: |
+        LABELS="${{ join(github.event.pull_request.labels.*.name, ',') }}"
+        echo "PR Labels: $LABELS"
+        
+        BASE_REF="${{ github.base_ref }}"
+        echo "Base branch: $BASE_REF"
+        
+        # Check if alpha or preview label exists
+        HAS_ALPHA=false
+        HAS_PREVIEW=false
+        if [[ "$LABELS" == *"alpha"* ]]; then
+          HAS_ALPHA=true
+        fi
+        if [[ "$LABELS" == *"preview"* ]]; then
+          HAS_PREVIEW=true
+        fi
+        
+        # Determine if should package
+        SHOULD_PACKAGE=false
+        if [ "$BASE_REF" == "main" ]; then
+          # Main branch: always package
+          SHOULD_PACKAGE=true
+        else
+          # Non-main branch: only package if has label
+          if [ "$HAS_ALPHA" == "true" ] || [ "$HAS_PREVIEW" == "true" ]; then
+            SHOULD_PACKAGE=true
+          fi
+        fi
+        
+        echo "has_alpha=$HAS_ALPHA" >> $GITHUB_OUTPUT
+        echo "has_preview=$HAS_PREVIEW" >> $GITHUB_OUTPUT
+        echo "should_package=$SHOULD_PACKAGE" >> $GITHUB_OUTPUT
+        echo "Should package: $SHOULD_PACKAGE"
+    
+    - name: Extract version from PR title
+      id: extract-version
+      if: steps.check-labels.outputs.should_package == 'true'
+      run: |
+        PR_TITLE="${{ github.event.pull_request.title }}"
+        echo "PR Title: $PR_TITLE"
+        
+        # Extract version from [vX.Y.Z] pattern
+        if [[ "$PR_TITLE" =~ \[v([0-9]+\.[0-9]+\.[0-9]+)\] ]]; then
+          VERSION="${BASH_REMATCH[1]}"
+          echo "Extracted version: $VERSION"
+        else
+          # Get latest tag or default to 0.1.0
+          LATEST_TAG=$(git describe --tags --abbrev=0 2>/dev/null || echo "v0.1.0")
+          VERSION="${LATEST_TAG#v}"
+          # Increment patch version
+          IFS='.' read -ra VERSION_PARTS <<< "$VERSION"
+          MAJOR="${VERSION_PARTS[0]}"
+          MINOR="${VERSION_PARTS[1]}"
+          PATCH="${VERSION_PARTS[2]}"
+          PATCH=$((PATCH + 1))
+          VERSION="$MAJOR.$MINOR.$PATCH"
+          echo "Incremented version: $VERSION"
+        fi
+        
+        # Determine suffix based on labels and branch
+        SUFFIX=""
+        if [ "${{ steps.check-labels.outputs.has_alpha }}" == "true" ]; then
+          SUFFIX="-alpha"
+        elif [ "${{ steps.check-labels.outputs.has_preview }}" == "true" ]; then
+          SUFFIX="-preview"
+        elif [ "${{ github.base_ref }}" != "main" ]; then
+          # Non-main branch without label shouldn't get here, but just in case
+          SUFFIX="-preview"
+        fi
+        
+        VERSION="$VERSION$SUFFIX"
+        
+        echo "version=$VERSION" >> $GITHUB_OUTPUT
+        echo "Final version: $VERSION"
+    
+    - name: Update project version
+      if: steps.check-labels.outputs.should_package == 'true'
+      run: |
+        sed -i 's/<Version>.*<\/Version>/<Version>${{ steps.extract-version.outputs.version }}<\/Version>/' src/Anbth/Anbth.csproj
+        
+    - name: Build and Pack
+      if: steps.check-labels.outputs.should_package == 'true'
+      run: |
+        dotnet restore src/Anbth/Anbth.csproj
+        dotnet build src/Anbth/Anbth.csproj --configuration Release --no-restore
+        dotnet pack src/Anbth/Anbth.csproj --configuration Release --no-build --output ./artifacts
+        
+    - name: Upload artifacts
+      if: steps.check-labels.outputs.should_package == 'true'
+      uses: actions/upload-artifact@v4
+      with:
+        name: nuget-package
+        path: ./artifacts/*.nupkg
+        retention-days: 90

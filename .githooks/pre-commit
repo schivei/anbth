@@ -1,0 +1,28 @@
+#!/bin/sh
+# Pre-commit hook to format C# files with CSharpier
+# This script works on Unix-like systems (Linux, macOS)
+# For Windows, use pre-commit.bat or pre-commit.ps1
+
+echo "Running CSharpier..."
+
+# Check if dotnet tool is available
+if ! command -v dotnet &> /dev/null; then
+    echo "dotnet CLI not found. Skipping CSharpier."
+    exit 0
+fi
+
+# Run CSharpier on all staged C# files
+dotnet tool restore > /dev/null 2>&1
+dotnet csharpier check . > /dev/null 2>&1
+
+if [ $? -ne 0 ]; then
+    echo "Formatting files with CSharpier..."
+    dotnet csharpier format .
+    
+    # Add formatted files back to staging
+    git add -u
+    
+    echo "Files formatted and re-staged."
+fi
+
+exit 0
