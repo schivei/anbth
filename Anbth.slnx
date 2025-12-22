@@ -1,4 +1,19 @@
 <Solution>
+  <Folder Name="/.sln/">
+    <File Path=".csharpierignore" />
+    <File Path=".csharpierrc.json" />
+    <File Path=".editorconfig" />
+    <File Path=".gitignore" />
+    <File Path="LICENSE" />
+    <File Path="README.md" />
+  </Folder>
+  <Folder Name="/.sln/.git/">
+    <File Path=".github/dependabot.yml" />
+    <File Path=".github/workflows/build-test.yml" />
+    <File Path=".github/workflows/codeql.yml" />
+    <File Path=".github/workflows/package.yml" />
+    <File Path=".github/workflows/release.yml" />
+  </Folder>
   <Project Path="src\Anbth\Anbth.csproj" />
   <Project Path="tests\Anbth.Tests\Anbth.Tests.csproj" />
 </Solution>

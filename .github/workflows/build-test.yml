@@ -20,20 +20,20 @@ jobs:
     - name: Setup .NET
       uses: actions/setup-dotnet@v4
       with:
-        dotnet-version: '10.0.x'
+        dotnet-version: '10.x'
         
     - name: Restore .NET tools
       run: dotnet tool restore
       
+    - name: Format check (CSharpier)
+      run: dotnet csharpier check .
+    
     - name: Restore dependencies
       run: dotnet restore
       
     - name: Build solution
       run: dotnet build --configuration Release --no-restore
       
-    - name: Format check (CSharpier)
-      run: dotnet csharpier check .
-    
     - name: Run tests with coverage
       run: |
         dotnet test --configuration Release \
