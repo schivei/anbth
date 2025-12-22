@@ -155,7 +155,7 @@ jobs:
         GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
 
     - name: Publish to NuGet
-      if: steps.check-labels.outputs.should_release == 'true'
+      if: steps.check-labels.outputs.should_release == 'true' && steps.extract-version.outputs.is_prerelease == 'false'
       env:
         NUGET_API_KEY: ${{ secrets.NUGET_API_KEY }}
       run: |
